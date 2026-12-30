@@ -11,7 +11,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var ROUTES = ['inicio', 'trajetoria', 'curriculo', 'projetos', 'zamaz', 'contato'];
+  var ROUTES = ['inicio', 'projetos', 'trajetoria', 'curriculo', 'ferramentas', 'zamaz', 'contato'];
   var SITE = 'Vini Zamariola';
 
   var viewport = $('#viewport');

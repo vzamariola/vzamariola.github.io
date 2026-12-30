@@ -1,5 +1,5 @@
 /* ==========================================================
-   assistant.js — os assistentes: Béquer (um frasco de laboratório) e
+   assistant.js — os assistentes: Tubo (um monitor de tubo) e
    Caramelo (um vira-lata caramelo, original deste site).
    Clique para conversar, arraste para mover, durma quando
    ninguém mexe. Para trocar falas, edite o objeto CHARS.
@@ -12,21 +12,23 @@
   var reduce = VZ.reduceMotion;
 
   /* ---------- Desenhos (SVG em linha, traço grosso) ---------- */
-  var BEQUER_SVG =
-    '<svg class="ch ch--bequer" viewBox="-4 -12 72 72" aria-hidden="true" focusable="false">' +
-    '<defs><clipPath id="bq-clip"><path d="M25 8V25L9 52Q6 59 14 59H50Q58 59 55 52L39 25V8Z"/></clipPath></defs>' +
-    '<path class="glass" d="M25 8V25L9 52Q6 59 14 59H50Q58 59 55 52L39 25V8Z"/>' +
-    '<g clip-path="url(#bq-clip)"><g class="liquid"><path class="liquid-fill" d="M-32 40q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0V64H-32Z"/></g></g>' +
-    '<path class="glass-line" d="M25 8V25L9 52Q6 59 14 59H50Q58 59 55 52L39 25V8Z"/>' +
-    '<rect class="glass" x="22" y="4" width="20" height="6" rx="2.5"/>' +
-    '<path class="shine" d="M28.5 12V22"/>' +
-    '<circle class="bub b1" cx="31" cy="36" r="2.2"/><circle class="bub b2" cx="35" cy="36" r="1.6"/><circle class="bub b3" cx="32" cy="36" r="1.2"/>' +
-    '<ellipse class="cheek" cx="19.5" cy="51" rx="3" ry="1.8"/><ellipse class="cheek" cx="44.5" cy="51" rx="3" ry="1.8"/>' +
-    '<g class="eyes"><ellipse class="eye" cx="26" cy="47" rx="1.9" ry="2.4"/><ellipse class="eye" cx="38" cy="47" rx="1.9" ry="2.4"/></g>' +
-    '<g class="eyes-closed"><path class="line" d="M23.8 47.5q2.2 2 4.4 0M35.8 47.5q2.2 2 4.4 0"/></g>' +
-    '<path class="line m-smile" d="M29 51.5q3 3 6 0"/><path class="m-open" d="M29 51.2q3 6 6 0z"/><path class="line m-worry" d="M29 54q3-3 6 0"/>' +
-    '<g class="hat"><path class="hat-dome" d="M22 5C22-8 42-8 42 5Z"/><path class="line" d="M32-4.5V5"/><rect class="hat-dome" x="17" y="3.5" width="30" height="4.5" rx="2.2"/></g>' +
-    '<g class="camera"><rect class="cam-body" x="42" y="44" width="16" height="11" rx="2.4"/><rect class="cam-body" x="46" y="41.5" width="6" height="3.5" rx="1"/><circle class="cam-lens" cx="50" cy="49.5" r="3.6"/><circle class="cam-glint" cx="51" cy="48.5" r=".9"/></g>' +
+  var TUBO_SVG =
+    '<svg class="ch ch--tubo" viewBox="-4 -13 72 72" aria-hidden="true" focusable="false">' +
+    '<defs><clipPath id="tb-clip"><rect x="11" y="9" width="42" height="29" rx="7"/></clipPath></defs>' +
+    '<path class="tb-case" d="M24 46h16l3 6H21z"/><rect class="tb-case" x="13" y="52" width="38" height="6" rx="3"/>' +
+    '<rect class="tb-case" x="4" y="2" width="56" height="44" rx="6"/>' +
+    '<rect class="tb-bezel" x="9" y="7" width="46" height="33" rx="8"/>' +
+    '<rect class="tb-screen" x="11" y="9" width="42" height="29" rx="7"/>' +
+    '<g clip-path="url(#tb-clip)"><rect class="scan" x="11" y="5" width="42" height="4"/></g>' +
+    '<path class="shine" d="M15.5 16q0-3 3-3h6"/>' +
+    '<g class="face">' +
+      '<g class="eyes"><ellipse class="eye" cx="24" cy="21" rx="2.3" ry="3"/><ellipse class="eye" cx="40" cy="21" rx="2.3" ry="3"/></g>' +
+      '<g class="eyes-closed"><path class="line" d="M21 22q3 2.4 6 0M37 22q3 2.4 6 0"/></g>' +
+      '<path class="line m-smile" d="M27 29q5 4 10 0"/><path class="m-open" d="M27 28.5q5 7 10 0z"/><path class="line m-worry" d="M27 32q5-4 10 0"/>' +
+    '</g>' +
+    '<rect class="tb-slot" x="12" y="41.6" width="14" height="2.4" rx="1"/><circle class="tb-knob" cx="46" cy="42.8" r="1.8"/><circle class="led" cx="52" cy="42.8" r="1.8"/>' +
+    '<g class="hat"><path class="hat-dome" d="M20 3C20-9 44-9 44 3Z"/><path class="line" d="M32-6V3"/><rect class="hat-dome" x="15" y="1.5" width="34" height="4.5" rx="2.2"/></g>' +
+    '<g class="camera"><rect class="cam-body" x="44" y="36" width="17" height="12" rx="2.4"/><rect class="cam-body" x="48" y="33.5" width="6" height="3.5" rx="1"/><circle class="cam-lens" cx="52.5" cy="42" r="3.8"/><circle class="cam-glint" cx="53.5" cy="41" r=".9"/></g>' +
     '</svg>';
 
   var CARAMELO_SVG =
@@ -50,34 +52,35 @@
 
   /* ---------- Falas ---------- */
   var CHARS = {
-    bequer: {
-      name: 'Béquer', svg: BEQUER_SVG, other: 'caramelo',
-      label: 'o Béquer',
-      greetFirst: 'Sou o Béquer, assistente desta página. Posso indicar uma seção.',
+    tubo: {
+      name: 'Tubo', svg: TUBO_SVG, other: 'caramelo',
+      label: 'o Tubo',
+      greetFirst: 'Sou o Tubo, assistente desta página. Posso indicar uma seção.',
       greetBack: 'Qual seção você quer ver?',
       menu: 'Para onde vamos?',
       summon: 'Pois não.',
-      swap: 'Béquer à disposição.',
+      swap: 'Tubo à disposição.',
       bye: 'Certo. Para me chamar de volta, use o botão Assistente na barra de status.',
       wake: ['Voltei.', 'Pronto.'],
       jokes: [
-        'Hipótese: café melhora o código. Ainda estou coletando dados.',
-        'Sou feito de vidro. Prefira não me derrubar.'
+        'Fui feito para 1024×768. O resto é extra.',
+        'Tenho 60 Hz de paciência.'
       ],
       pages: {
         inicio: ['As seções estão nas abas, no topo da página.'],
-        trajetoria: ['Passe o mouse sobre um post-it para ampliá-lo.'],
-        curriculo: ['Este é o resumo. A trajetória mostra o mesmo percurso em linha do tempo.'],
         projetos: ['Queen of Side Quests é o projeto feito sem IA.'],
+        trajetoria: ['Os itens estão em ordem cronológica.'],
+        curriculo: ['Este é o resumo. A trajetória mostra o mesmo percurso em lista.'],
+        ferramentas: ['Cole os valores da planilha. O cálculo roda neste navegador.'],
         zamaz: ['Fotografia autoral, sob o nome zamaz.'],
         contato: ['O LinkedIn é o canal mais rápido.']
       },
       acc: { projetos: 'hat', zamaz: 'camera' }
     },
     caramelo: {
-      name: 'Caramelo', svg: CARAMELO_SVG, other: 'bequer',
+      name: 'Caramelo', svg: CARAMELO_SVG, other: 'tubo',
       label: 'o Caramelo',
-      greetFirst: 'Sou o Caramelo, o assistente alternativo. Quer ver o currículo ou os projetos?',
+      greetFirst: 'Sou o Caramelo, o assistente alternativo. Quer ver os projetos ou o currículo?',
       greetBack: 'Você voltou. O que vamos ver?',
       menu: 'O que você procura?',
       summon: 'Aqui.',
@@ -90,9 +93,10 @@
       ],
       pages: {
         inicio: ['As seções estão nas abas, no topo da página.'],
-        trajetoria: ['Passe o mouse sobre um post-it para ampliá-lo.'],
-        curriculo: ['Python, SQL e machine learning são o centro do currículo.'],
         projetos: ['Um destes projetos o Vini constrói sem IA: Queen of Side Quests.'],
+        trajetoria: ['Os itens estão em ordem cronológica.'],
+        curriculo: ['Python, SQL e machine learning são o centro do currículo.'],
+        ferramentas: ['Cole os valores da planilha. O cálculo roda neste navegador.'],
         zamaz: ['Fotografia autoral, sob o nome zamaz.'],
         contato: ['O LinkedIn é o canal mais rápido.']
       },
@@ -116,7 +120,7 @@
   }
 
   /* ---------- Estado e DOM ---------- */
-  var charKey = CHARS[store('vz-char')] ? store('vz-char') : 'bequer';
+  var charKey = CHARS[store('vz-char')] ? store('vz-char') : 'tubo';
   var root, bubble, titleEl, textEl, srEl, optsEl, charBtn, artEl;
   var typer = null, bubbleTimer = null, animTimer = null, finishNow = null;
   var asleep = false, lastActive = Date.now(), moved = false;
@@ -233,9 +237,10 @@
   /* ---------- Opções ---------- */
   function navOptions(extra) {
     var list = [
-      { label: 'Ver a trajetória (post-its)', run: function () { hideBubble(); VZ.go('trajetoria'); } },
-      { label: 'Ver o currículo', run: function () { hideBubble(); VZ.go('curriculo'); } },
       { label: 'Ver os projetos', run: function () { hideBubble(); VZ.go('projetos'); } },
+      { label: 'Ver a trajetória', run: function () { hideBubble(); VZ.go('trajetoria'); } },
+      { label: 'Ver o currículo', run: function () { hideBubble(); VZ.go('curriculo'); } },
+      { label: 'Abrir as ferramentas estatísticas', run: function () { hideBubble(); VZ.go('ferramentas'); } },
       { label: 'Conhecer o zamaz (fotografia)', run: function () { hideBubble(); VZ.go('zamaz'); } },
       { label: 'Falar com o Vini', run: function () { hideBubble(); VZ.go('contato'); } }
     ];

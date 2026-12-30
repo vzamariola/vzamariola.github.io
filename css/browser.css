@@ -9,8 +9,7 @@
   --hi: #fff;
   --lo: #808080;
   --dk: #404040;
-  --brown: #6b4e3d;
-  --orange: #f4a33a;
+  --accent: #1f4e79;
   --status-h: 24px;
 }
 
@@ -22,7 +21,7 @@ svg { flex: none; }
 
 .skip { position: absolute; left: -999px; top: 0; z-index: 200; padding: 4px 8px; background: #fff; border: 1px solid #000; }
 .skip:focus { left: 8px; top: 8px; }
-:focus-visible { outline: 2px solid var(--brown); outline-offset: 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* ---------- Janela ---------- */
 .window { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--chrome); }

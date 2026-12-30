@@ -1,5 +1,5 @@
 /* ==========================================================
-   assistant.css — assistentes animados (Béquer e Caramelo):
+   assistant.css — assistentes animados (Tubo e Caramelo):
    balão de dica clássico, animações de corpo e de rosto.
    ========================================================== */
 
@@ -16,18 +16,23 @@
 
 .ch { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 92%; stroke: #111; stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.18)); }
 
-/* ---- Béquer ---- */
-.glass { fill: #eaf7ff; }
-.glass-line { fill: none; }
-.liquid-fill { fill: #63c69a; stroke: none; }
-.liquid { animation: slosh 3.2s linear infinite; }
-@keyframes slosh { to { transform: translateX(32px); } }
-.shine { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; opacity: .95; }
-.bub { fill: #fff; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: rise 2.8s ease-in infinite; opacity: 0; }
-.b2 { animation-delay: .9s; } .b3 { animation-delay: 1.8s; }
-@keyframes rise { 0% { transform: translateY(0) scale(.5); opacity: 0; } 15% { opacity: .95; } 100% { transform: translateY(-24px) scale(1); opacity: 0; } }
-.assistant[data-face="talk"] .bub { animation-duration: 1.1s; }
-.assistant[data-state="sleep"] .bub, .assistant[data-state="sleep"] .liquid { animation: none; }
+/* ---- Tubo (monitor de tubo) ---- */
+.tb-case { fill: #d9d3c3; }
+.tb-bezel { fill: #33352f; }
+.tb-screen { fill: #123524; stroke: #0b1a12; stroke-width: 1; }
+.scan { fill: rgba(157, 255, 180, .13); stroke: none; animation: scan 3.4s linear infinite; }
+@keyframes scan { from { transform: translateY(0); } to { transform: translateY(36px); } }
+.tb-slot { fill: #8f8878; stroke-width: 1; }
+.tb-knob { fill: #bdb6a3; stroke-width: 1.2; }
+.led { fill: #5ff28a; stroke-width: 1.2; animation: led 2.6s ease-in-out infinite; }
+@keyframes led { 50% { opacity: .4; } }
+.shine { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; opacity: .4; }
+.ch--tubo .eye { fill: #9dffb4; }
+.ch--tubo .face .line { stroke: #9dffb4; stroke-width: 1.9; }
+.ch--tubo .m-open { fill: #9dffb4; stroke: #9dffb4; stroke-width: 1; }
+.assistant[data-state="sleep"] .tb-screen { fill: #0b1810; }
+.assistant[data-state="sleep"] .led { fill: #f2b54f; animation: none; }
+.assistant[data-state="sleep"] .scan { animation: none; opacity: 0; }
 .cheek { fill: #f08a7e; opacity: .7; stroke: none; }
 .eye { fill: #111; stroke: none; }
 .line { fill: none; stroke-width: 1.6; stroke-linecap: round; }
@@ -112,9 +117,9 @@
 .as-title[hidden] { display: none; }
 .as-text { margin: 0; min-height: 1.45em; }
 .as-opts { list-style: none; margin: 8px 0 0; padding: 0; }
-.as-opts button { position: relative; display: block; width: 100%; padding: 3px 4px 3px 16px; border: 0; background: none; text-align: left; color: #6b4e3d; font: inherit; cursor: pointer; }
-.as-opts button::before { content: ""; position: absolute; left: 4px; top: 10px; width: 5px; height: 5px; background: #6b4e3d; }
-.as-opts button:hover, .as-opts button:focus-visible { background: #f4e3c8; color: #111; }
+.as-opts button { position: relative; display: block; width: 100%; padding: 3px 4px 3px 16px; border: 0; background: none; text-align: left; color: #1f4e79; font: inherit; cursor: pointer; }
+.as-opts button::before { content: ""; position: absolute; left: 4px; top: 10px; width: 5px; height: 5px; background: #1f4e79; }
+.as-opts button:hover, .as-opts button:focus-visible { background: #d6e4f3; color: #111; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 900px) {
