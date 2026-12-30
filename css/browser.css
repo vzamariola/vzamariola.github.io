@@ -87,3 +87,6 @@ svg { flex: none; }
 @media (prefers-reduced-motion: reduce) {
   .crt::before, .throbber.is-loading svg { animation: none; }
 }
+
+/* ---------- Idioma: mostra só o bloco do idioma ativo ---------- */
+html[data-lang="en"] [lang="pt-BR"], html:not([data-lang="en"]) [lang="en"] { display: none !important; }

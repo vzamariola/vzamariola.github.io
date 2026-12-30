@@ -20,6 +20,10 @@
 .logo span { font: 16px/1 Consolas, "Courier New", monospace; letter-spacing: 0; color: #aaa; }
 .ext { margin: 0; font: 13px Consolas, "Courier New", monospace; }
 .ext a { margin-left: 10px; }
+.langsw { margin-left: 16px; }
+.langsw button { padding: 0 5px; font: 13px Consolas, "Courier New", monospace; color: var(--accent); background: none; border: 0; cursor: pointer; }
+.langsw button + button { border-left: 1px solid #bbb; }
+.langsw button[aria-pressed="true"] { font-weight: bold; color: #111; text-decoration: underline; }
 
 /* ---------- Abas ---------- */
 .tabs { background: #e0e0e0; border-top: 1px solid #ccc; }
@@ -166,3 +170,7 @@ th { width: 26%; font-weight: bold; color: var(--accent); }
   a, a:visited { color: #000; }
   .job, tr, li { break-inside: avoid; }
 }
+
+/* ---------- Página em obras ---------- */
+.construction { margin: 18px 0; padding: 12px 14px; border: 1px solid #bbb; border-left: 6px solid #c98a00; background: repeating-linear-gradient(135deg, #fff 0 10px, #faf3dc 10px 20px); }
+.construction .ico { margin-right: 8px; font: bold 13px Consolas, "Courier New", monospace; color: #7a5200; }

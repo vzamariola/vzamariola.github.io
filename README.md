@@ -12,8 +12,8 @@ Publicado em https://vzamariola.github.io (GitHub Pages).
 | `index.html` | Todo o conteúdo (Início, Projetos, Trajetória, Currículo, Ferramentas, zamaz, Contato) e a moldura do navegador |
 | `css/browser.css` | Moldura do navegador antigo e o flicker de CRT |
 | `css/page.css` | O "site" dentro da janela (estilo Project Euler), a listagem da trajetória, as ferramentas e a folha de impressão |
-| `css/assistant.css` | Animações do Tubo e do Caramelo e o balão de fala |
-| `js/shell.js` | Rotas (`#curriculo`, `#projetos`…), barra de endereço e status |
+| `css/assistant.css` | Animações do Tubo e o balão de fala |
+| `js/shell.js` | Rotas (`#curriculo`, `#projetos`…), idioma PT/EN, barra de endereço e status |
 | `js/tools.js` | Ferramentas estatísticas (regressão linear, correlação, regressão logística, estatística descritiva) |
 | `js/assistant.js` | Os assistentes: desenhos (SVG), falas e comportamento |
 | `assets/` | Monitor de tubo em SVG (favicon e 404) e as fotos |

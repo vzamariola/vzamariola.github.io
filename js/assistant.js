@@ -1,8 +1,8 @@
 /* ==========================================================
-   assistant.js — os assistentes: Tubo (um monitor de tubo) e
-   Caramelo (um vira-lata caramelo, original deste site).
-   Clique para conversar, arraste para mover, durma quando
-   ninguém mexe. Para trocar falas, edite o objeto CHARS.
+   assistant.js — o assistente Tubo, um monitor de tubo em
+   estilo de ícone 3D. Clique para conversar, arraste para mover,
+   ele dorme quando ninguém mexe. As falas ficam em TUBO.pt e
+   TUBO.en. Para trocar falas, edite essas duas listas.
    ========================================================== */
 (function () {
   'use strict';
@@ -10,97 +10,97 @@
   var VZ = window.VZ;
   if (!VZ) { return; }
   var reduce = VZ.reduceMotion;
+  var lang = function () { return VZ.lang ? VZ.lang() : 'pt'; };
 
-  /* ---------- Desenhos (SVG em linha, traço grosso) ---------- */
+  /* ---------- Desenho (SVG em linha, ícone 3D) ---------- */
   var TUBO_SVG =
     '<svg class="ch ch--tubo" viewBox="-4 -13 72 72" aria-hidden="true" focusable="false">' +
-    '<defs><clipPath id="tb-clip"><rect x="11" y="9" width="42" height="29" rx="7"/></clipPath></defs>' +
-    '<path class="tb-case" d="M24 46h16l3 6H21z"/><rect class="tb-case" x="13" y="52" width="38" height="6" rx="3"/>' +
-    '<rect class="tb-case" x="4" y="2" width="56" height="44" rx="6"/>' +
-    '<rect class="tb-bezel" x="9" y="7" width="46" height="33" rx="8"/>' +
-    '<rect class="tb-screen" x="11" y="9" width="42" height="29" rx="7"/>' +
-    '<g clip-path="url(#tb-clip)"><rect class="scan" x="11" y="5" width="42" height="4"/></g>' +
-    '<path class="shine" d="M15.5 16q0-3 3-3h6"/>' +
+    '<defs>' +
+      '<linearGradient id="tb-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf8ee"/><stop offset=".55" stop-color="#ded8c6"/><stop offset="1" stop-color="#b3ac96"/></linearGradient>' +
+      '<linearGradient id="tb-back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2cbb7"/><stop offset="1" stop-color="#857e69"/></linearGradient>' +
+      '<linearGradient id="tb-bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262521"/><stop offset="1" stop-color="#5d5b52"/></linearGradient>' +
+      '<radialGradient id="tb-glow" cx=".4" cy=".32" r=".85"><stop offset="0" stop-color="#46b784"/><stop offset=".65" stop-color="#14573d"/><stop offset="1" stop-color="#082a1d"/></radialGradient>' +
+      '<linearGradient id="tb-glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="tb-stand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a39c87"/><stop offset=".45" stop-color="#ebe6d6"/><stop offset="1" stop-color="#948d78"/></linearGradient>' +
+      '<linearGradient id="tb-hat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe685"/><stop offset="1" stop-color="#eba115"/></linearGradient>' +
+      '<linearGradient id="tb-cam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7080"/><stop offset="1" stop-color="#2d303b"/></linearGradient>' +
+      '<radialGradient id="tb-lens" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d8f0ff"/><stop offset=".6" stop-color="#4a8fcf"/><stop offset="1" stop-color="#1c3f6e"/></radialGradient>' +
+      '<clipPath id="tb-clip"><rect x="10" y="9" width="39" height="29" rx="4.5"/></clipPath>' +
+    '</defs>' +
+    '<path class="edge" fill="url(#tb-stand)" d="M21 45h18l4 8H17z"/><ellipse class="edge" fill="url(#tb-stand)" cx="30" cy="55" rx="19" ry="4.6"/>' +
+    '<path class="edge" fill="url(#tb-back)" d="M11 3L17-3H53Q60-3 61 4V33L55 43H11Z"/>' +
+    '<rect class="edge" fill="url(#tb-front)" x="3" y="2" width="53" height="44" rx="5"/>' +
+    '<path class="hilite" d="M7.5 4.6H51.5"/>' +
+    '<rect class="edge" fill="url(#tb-bezel)" x="8" y="7" width="43" height="33" rx="5.5"/>' +
+    '<rect class="tb-screen" fill="url(#tb-glow)" x="10" y="9" width="39" height="29" rx="4.5"/>' +
+    '<g clip-path="url(#tb-clip)"><rect class="scan" x="10" y="5" width="39" height="4"/></g>' +
+    '<path class="glare" fill="url(#tb-glare)" d="M12 14Q12 10.5 15.5 10.5H29Q19 13.5 12 25Z"/>' +
     '<g class="face">' +
-      '<g class="eyes"><ellipse class="eye" cx="24" cy="21" rx="2.3" ry="3"/><ellipse class="eye" cx="40" cy="21" rx="2.3" ry="3"/></g>' +
-      '<g class="eyes-closed"><path class="line" d="M21 22q3 2.4 6 0M37 22q3 2.4 6 0"/></g>' +
-      '<path class="line m-smile" d="M27 29q5 4 10 0"/><path class="m-open" d="M27 28.5q5 7 10 0z"/><path class="line m-worry" d="M27 32q5-4 10 0"/>' +
+      '<g class="eyes"><ellipse class="eye" cx="23" cy="21" rx="2.3" ry="3"/><ellipse class="eye" cx="36" cy="21" rx="2.3" ry="3"/></g>' +
+      '<g class="eyes-closed"><path class="line" d="M20.5 22q2.5 2.4 5 0M33.5 22q2.5 2.4 5 0"/></g>' +
+      '<path class="line m-smile" d="M25 29q4.5 4 9 0"/><path class="m-open" d="M25 28.5q4.5 7 9 0z"/><path class="line m-worry" d="M25 32q4.5-4 9 0"/>' +
     '</g>' +
-    '<rect class="tb-slot" x="12" y="41.6" width="14" height="2.4" rx="1"/><circle class="tb-knob" cx="46" cy="42.8" r="1.8"/><circle class="led" cx="52" cy="42.8" r="1.8"/>' +
-    '<g class="hat"><path class="hat-dome" d="M20 3C20-9 44-9 44 3Z"/><path class="line" d="M32-6V3"/><rect class="hat-dome" x="15" y="1.5" width="34" height="4.5" rx="2.2"/></g>' +
-    '<g class="camera"><rect class="cam-body" x="44" y="36" width="17" height="12" rx="2.4"/><rect class="cam-body" x="48" y="33.5" width="6" height="3.5" rx="1"/><circle class="cam-lens" cx="52.5" cy="42" r="3.8"/><circle class="cam-glint" cx="53.5" cy="41" r=".9"/></g>' +
-    '</svg>';
-
-  var CARAMELO_SVG =
-    '<svg class="ch ch--caramelo" viewBox="-6 -2 76 68" aria-hidden="true" focusable="false">' +
-    '<g class="tail"><path class="fur" d="M43 53c10 2 17-5 15-16-1-3-5-3-5 1 1 6-3 9-10 9z"/></g>' +
-    '<path class="fur" d="M17 55c-2-14 4-19 15-19s17 5 15 19c-1 6-8 8-15 8s-14-2-15-8z"/>' +
-    '<ellipse class="fur-light" cx="32" cy="52" rx="6.5" ry="8"/>' +
-    '<ellipse class="fur" cx="24.5" cy="61" rx="5.5" ry="3.4"/><ellipse class="fur" cx="39.5" cy="61" rx="5.5" ry="3.4"/>' +
-    '<ellipse class="fur" cx="32" cy="27" rx="17.5" ry="15.5"/>' +
-    '<path class="fur-dark ear-l" d="M18 16C8 14 4 29 11 37c5-1 8-8 9-15z"/><path class="fur-dark ear-r" d="M46 16c10-2 14 13 7 21-5-1-8-8-9-15z"/>' +
-    '<ellipse class="fur-light" cx="32" cy="33.5" rx="9.5" ry="6.8"/>' +
-    '<ellipse class="cheek" cx="19.5" cy="32" rx="3" ry="1.8"/><ellipse class="cheek" cx="44.5" cy="32" rx="3" ry="1.8"/>' +
-    '<g class="eyes"><ellipse class="eye" cx="25" cy="24.5" rx="1.9" ry="2.4"/><ellipse class="eye" cx="39" cy="24.5" rx="1.9" ry="2.4"/></g>' +
-    '<g class="eyes-closed"><path class="line" d="M22.8 25q2.2 2 4.4 0M36.8 25q2.2 2 4.4 0"/></g>' +
-    '<path class="nose" d="M28.4 29.4q3.6-2.6 7.2 0q-1 3.2-3.6 3.6q-2.6-.4-3.6-3.6z"/>' +
-    '<path class="line m-smile" d="M32 33v2.6M32 35.6q-3 3-6 .6M32 35.6q3 3 6 .6"/>' +
-    '<path class="m-open" d="M28 35.4q4 7 8 0z"/>' +
-    '<path class="line m-worry" d="M32 33v2.4M32 38q-3-2.6-6-.4M32 38q3-2.6 6-.4"/>' +
-    '<path class="tongue dog-tongue" d="M29.8 37.4q2.2 7 4.4 0z"/>' +
+    '<rect class="tb-slot" x="9" y="42" width="13" height="2.4" rx="1"/><circle class="tb-knob" cx="41" cy="43.2" r="1.7"/><circle class="led" cx="47" cy="43.2" r="1.7"/>' +
+    '<g class="hat"><path class="edge" fill="url(#tb-hat)" d="M16 3C16-9 44-9 44 3Z"/><path class="hat-line" d="M30-6V3"/><rect class="edge" fill="url(#tb-hat)" x="11" y="1.5" width="38" height="4.5" rx="2.2"/></g>' +
+    '<g class="camera"><rect class="edge" fill="url(#tb-cam)" x="38" y="35" width="19" height="12" rx="2.6"/><rect class="edge" fill="url(#tb-cam)" x="43" y="32.5" width="7" height="3.5" rx="1"/><circle class="edge" fill="url(#tb-lens)" cx="47.5" cy="41" r="4"/><circle class="cam-glint" cx="48.6" cy="39.8" r=".9"/></g>' +
     '</svg>';
 
   /* ---------- Falas ---------- */
-  var CHARS = {
-    tubo: {
-      name: 'Tubo', svg: TUBO_SVG, other: 'caramelo',
-      label: 'o Tubo',
+  var TUBO = {
+    name: 'Tubo', svg: TUBO_SVG,
+    acc: { projetos: 'hat', zamaz: 'camera' },
+    pt: {
       greetFirst: 'Sou o Tubo, assistente desta página. Posso indicar uma seção.',
       greetBack: 'Qual seção você quer ver?',
       menu: 'Para onde vamos?',
       summon: 'Pois não.',
-      swap: 'Tubo à disposição.',
       bye: 'Certo. Para me chamar de volta, use o botão Assistente na barra de status.',
       wake: ['Voltei.', 'Pronto.'],
-      jokes: [
-        'Fui feito para 1024×768. O resto é extra.',
-        'Tenho 60 Hz de paciência.'
-      ],
+      jokes: ['Fui feito para 1024×768. O resto é extra.', 'Tenho 60 Hz de paciência.'],
       pages: {
         inicio: ['As seções estão nas abas, no topo da página.'],
         projetos: ['Queen of Side Quests é o projeto feito sem IA.'],
         trajetoria: ['Os itens estão em ordem cronológica.'],
         curriculo: ['Este é o resumo. A trajetória mostra o mesmo percurso em lista.'],
         ferramentas: ['Cole os valores da planilha. O cálculo roda neste navegador.'],
+        livros: ['Esta página ainda está em obras.'],
         zamaz: ['Fotografia autoral, sob o nome zamaz.'],
         contato: ['O LinkedIn é o canal mais rápido.']
-      },
-      acc: { projetos: 'hat', zamaz: 'camera' }
+      }
     },
-    caramelo: {
-      name: 'Caramelo', svg: CARAMELO_SVG, other: 'tubo',
-      label: 'o Caramelo',
-      greetFirst: 'Sou o Caramelo, o assistente alternativo. Quer ver os projetos ou o currículo?',
-      greetBack: 'Você voltou. O que vamos ver?',
-      menu: 'O que você procura?',
-      summon: 'Aqui.',
-      swap: 'Caramelo à disposição.',
-      bye: 'Certo. Para me chamar de volta, use o botão Assistente na barra de status.',
-      wake: ['Voltei.', 'Pronto.'],
-      jokes: [
-        'Sou vira-lata caramelo: compatível com qualquer sistema, desde que tenha petisco.',
-        'Cheirei o código: tem cheiro de café e de Python.'
-      ],
+    en: {
+      greetFirst: 'I’m Tubo, this page’s assistant. I can point you to a section.',
+      greetBack: 'Which section do you want to see?',
+      menu: 'Where to?',
+      summon: 'Yes?',
+      bye: 'OK. To call me back, use the Assistant button in the status bar.',
+      wake: ['I’m back.', 'Ready.'],
+      jokes: ['Built for 1024×768. The rest is extra.', 'I have 60 Hz of patience.'],
       pages: {
-        inicio: ['As seções estão nas abas, no topo da página.'],
-        projetos: ['Um destes projetos o Vini constrói sem IA: Queen of Side Quests.'],
-        trajetoria: ['Os itens estão em ordem cronológica.'],
-        curriculo: ['Python, SQL e machine learning são o centro do currículo.'],
-        ferramentas: ['Cole os valores da planilha. O cálculo roda neste navegador.'],
-        zamaz: ['Fotografia autoral, sob o nome zamaz.'],
-        contato: ['O LinkedIn é o canal mais rápido.']
-      },
-      acc: {}
+        inicio: ['The sections are in the tabs at the top of the page.'],
+        projetos: ['Queen of Side Quests is the project built without AI.'],
+        trajetoria: ['Entries are in chronological order.'],
+        curriculo: ['This is the summary. The career page shows the same path as a list.'],
+        ferramentas: ['Paste your spreadsheet values. The math runs in this browser.'],
+        livros: ['This page is still under construction.'],
+        zamaz: ['Personal photography under the name zamaz.'],
+        contato: ['LinkedIn is the fastest way to reach him.']
+      }
+    }
+  };
+
+  var UI = {
+    pt: {
+      projetos: 'Ver os projetos', trajetoria: 'Ver a trajetória', curriculo: 'Ver o currículo', ferramentas: 'Abrir as ferramentas estatísticas',
+      livros: 'Ver a página de livros (em obras)', zamaz: 'Conhecer o zamaz (fotografia)', contato: 'Falar com o Vini', tip: 'Me conte uma dica', cheer: 'Animar!',
+      dismiss: 'Dispensar o assistente', look: 'Só olhar, obrigado', close: 'Fechar o balão', touch: ' Toque em mim para abrir o menu.',
+      aria: 'Assistente: Tubo. Clique para conversar, arraste para mover.'
+    },
+    en: {
+      projetos: 'See the projects', trajetoria: 'See the career', curriculo: 'See the résumé', ferramentas: 'Open the statistics tools',
+      livros: 'See the books page (under construction)', zamaz: 'Meet zamaz (photography)', contato: 'Contact Vini', tip: 'Tell me a tip', cheer: 'Cheer!',
+      dismiss: 'Dismiss the assistant', look: 'Just looking, thanks', close: 'Close the bubble', touch: ' Tap me to open the menu.',
+      aria: 'Assistant: Tubo. Click to chat, drag to move.'
     }
   };
 
@@ -120,13 +120,13 @@
   }
 
   /* ---------- Estado e DOM ---------- */
-  var charKey = CHARS[store('vz-char')] ? store('vz-char') : 'tubo';
-  var root, bubble, titleEl, textEl, srEl, optsEl, charBtn, artEl;
+  var root, bubble, titleEl, textEl, srEl, optsEl, charBtn, artEl, closeBtn;
   var typer = null, bubbleTimer = null, animTimer = null, finishNow = null;
   var asleep = false, lastActive = Date.now(), moved = false;
   var seen = {};
 
-  function C() { return CHARS[charKey]; }
+  function C() { return TUBO[lang()] || TUBO.pt; }
+  function U() { return UI[lang()] || UI.pt; }
 
   function build() {
     root = document.createElement('div');
@@ -137,7 +137,7 @@
     root.setAttribute('data-face', 'smile');
     root.innerHTML =
       '<div class="as-bubble" hidden>' +
-        '<button type="button" class="as-x" aria-label="Fechar o balão">×</button>' +
+        '<button type="button" class="as-x">×</button>' +
         '<p class="as-title" hidden></p>' +
         '<p class="as-text" aria-hidden="true"></p>' +
         '<p class="sr" aria-live="polite"></p>' +
@@ -149,24 +149,22 @@
       '</button>';
     document.body.appendChild(root);
     bubble = $('.as-bubble', root); titleEl = $('.as-title', root); textEl = $('.as-text', root);
-    srEl = $('.sr', root); optsEl = $('.as-opts', root); charBtn = $('.as-char', root); artEl = $('.as-art', root);
-    $('.as-x', root).addEventListener('click', hideBubble);
+    srEl = $('.sr', root); optsEl = $('.as-opts', root); charBtn = $('.as-char', root); artEl = $('.as-art', root); closeBtn = $('.as-x', root);
+    closeBtn.addEventListener('click', hideBubble);
     textEl.addEventListener('click', function () { if (finishNow) { finishNow(); } });
-    setChar(charKey);
+    artEl.innerHTML = TUBO.svg;
+    labels();
+    applyAccessory(VZ.current());
     initDrag();
   }
 
-  function setChar(key) {
-    charKey = key;
-    store('vz-char', key);
-    root.setAttribute('data-char', key);
-    artEl.innerHTML = CHARS[key].svg;
-    charBtn.setAttribute('aria-label', 'Assistente: ' + CHARS[key].name + '. Clique para conversar, arraste para mover.');
-    applyAccessory(VZ.current());
+  function labels() {
+    closeBtn.setAttribute('aria-label', U().close);
+    charBtn.setAttribute('aria-label', U().aria);
   }
 
   function applyAccessory(id) {
-    var acc = C().acc[id];
+    var acc = TUBO.acc[id];
     if (acc) { root.setAttribute('data-acc', acc); } else { root.removeAttribute('data-acc'); }
   }
 
@@ -236,21 +234,23 @@
 
   /* ---------- Opções ---------- */
   function navOptions(extra) {
+    var u = U();
+    var go = function (id) { return function () { hideBubble(); VZ.go(id); }; };
     var list = [
-      { label: 'Ver os projetos', run: function () { hideBubble(); VZ.go('projetos'); } },
-      { label: 'Ver a trajetória', run: function () { hideBubble(); VZ.go('trajetoria'); } },
-      { label: 'Ver o currículo', run: function () { hideBubble(); VZ.go('curriculo'); } },
-      { label: 'Abrir as ferramentas estatísticas', run: function () { hideBubble(); VZ.go('ferramentas'); } },
-      { label: 'Conhecer o zamaz (fotografia)', run: function () { hideBubble(); VZ.go('zamaz'); } },
-      { label: 'Falar com o Vini', run: function () { hideBubble(); VZ.go('contato'); } }
+      { label: u.projetos, run: go('projetos') },
+      { label: u.trajetoria, run: go('trajetoria') },
+      { label: u.curriculo, run: go('curriculo') },
+      { label: u.ferramentas, run: go('ferramentas') },
+      { label: u.livros, run: go('livros') },
+      { label: u.zamaz, run: go('zamaz') },
+      { label: u.contato, run: go('contato') }
     ];
     if (extra) {
-      list.push({ label: 'Me conte uma dica', run: tip });
-      list.push({ label: 'Animar!', run: cheer });
-      list.push({ label: 'Trocar para ' + CHARS[C().other].label, run: swap });
-      list.push({ label: 'Dispensar o assistente', run: dismiss });
+      list.push({ label: u.tip, run: tip });
+      list.push({ label: u.cheer, run: cheer });
+      list.push({ label: u.dismiss, run: dismiss });
     } else {
-      list.push({ label: 'Só olhar, obrigado', run: hideBubble });
+      list.push({ label: u.look, run: hideBubble });
     }
     return list;
   }
@@ -258,13 +258,6 @@
   function showMenu() { say(C().menu, { options: navOptions(true) }); }
   function tip() { play('hop', 700); say(pick(C().jokes, 'jokes'), { ttl: 9000 }); }
   function cheer() { hideBubble(); play(Math.random() < .5 ? 'spin' : 'hop', 1000); }
-
-  function swap() {
-    hideBubble();
-    setChar(C().other);
-    play('arrive', 900);
-    say(C().swap, { ttl: 6000 });
-  }
 
   /* ---------- Aparecer, sumir, dormir ---------- */
   function summon() {
@@ -343,16 +336,17 @@
     window.addEventListener('resize', clamp);
   }
 
-  /* ---------- Eventos do "sistema" ---------- */
+  /* ---------- Eventos do navegador ---------- */
   document.addEventListener('vz:route', function (e) {
     if (!root || root.hidden) { return; }
     var id = e.detail.id;
     applyAccessory(id);
     play('hop', 700);
     var tips = C().pages[id];
-    if (tips && !seen[charKey + id]) { seen[charKey + id] = true; say(pick(tips, 'page-' + id), { ttl: 9000 }); }
+    if (tips && !seen[id]) { seen[id] = true; say(pick(tips, 'page-' + id), { ttl: 9000 }); }
     else if (!optsEl.children.length) { hideBubble(); }
   });
+  document.addEventListener('vz:lang', function () { if (root) { labels(); hideBubble(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root && !bubble.hidden) { hideBubble(); } });
 
   ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
@@ -382,7 +376,7 @@
       play('arrive', 900);
       setTimeout(function () {
         var greet = first ? C().greetFirst : C().greetBack;
-        if (window.matchMedia("(max-width: 900px)").matches) { say(greet + " Toque em mim para abrir o menu.", { ttl: 9000 }); }
+        if (window.matchMedia('(max-width: 900px)').matches) { say(greet + U().touch, { ttl: 9000 }); }
         else { say(greet, { options: navOptions(false), ttl: 20000 }); }
       }, 900);
     }, reduce ? 200 : 600);

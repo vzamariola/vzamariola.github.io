@@ -9,6 +9,9 @@
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var EN = false;
+  function T(pt, en) { return EN ? en : pt; }
+  function LOC() { return EN ? 'en-US' : 'pt-BR'; }
 
   /* ---------- Formatação (pt-BR) ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -16,12 +19,12 @@
     if (x === null || x === undefined || !isFinite(x)) { return '—'; }
     if (x === 0) { return '0'; }
     var a = Math.abs(x);
-    if (a < 1e-4 || a >= 1e9) { return x.toExponential(3).replace('.', ',').replace('e', ' × 10^').replace('+', ''); }
-    return Number(x.toPrecision(digits || 6)).toLocaleString('pt-BR', { maximumFractionDigits: 10 });
+    if (a < 1e-4 || a >= 1e9) { var ex = x.toExponential(3).replace('e', ' × 10^').replace('+', ''); return EN ? ex : ex.replace('.', ','); }
+    return Number(x.toPrecision(digits || 6)).toLocaleString(LOC(), { maximumFractionDigits: 10 });
   }
   function pfmt(p) {
     if (p === null || !isFinite(p)) { return '—'; }
-    return p < 0.0001 ? '< 0,0001' : p.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+    return p < 0.0001 ? T('< 0,0001', '< 0.0001') : p.toLocaleString(LOC(), { minimumFractionDigits: 4, maximumFractionDigits: 4 });
   }
 
   /* ---------- Leitura da tabela colada ---------- */
@@ -153,7 +156,7 @@
     for (var v = Math.ceil(min / step) * step; v <= max + step * 1e-9; v += step) { ticks.push(Math.round(v / step) * step); }
     return ticks;
   }
-  function tickLabel(v) { return Number(v.toPrecision(6)).toLocaleString('pt-BR', { maximumFractionDigits: 8 }); }
+  function tickLabel(v) { return Number(v.toPrecision(6)).toLocaleString(LOC(), { maximumFractionDigits: 8 }); }
 
   var chartId = 0;
   function scatter(xs, ys, o) {
@@ -209,11 +212,11 @@
   function kv(rows) {
     return '<table class="res"><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>';
   }
-  function warn(t) { return t.skipped ? '<p class="small">' + t.skipped + (t.skipped === 1 ? ' linha ignorada' : ' linhas ignoradas') + ' (valores ausentes ou inválidos).</p>' : ''; }
+  function warn(t) { return t.skipped ? '<p class="small">' + t.skipped + T(t.skipped === 1 ? ' linha ignorada' : ' linhas ignoradas', t.skipped === 1 ? ' row ignored' : ' rows ignored') + T(' (valores ausentes ou inválidos).', ' (missing or invalid values).') + '</p>' : ''; }
   function need(t, minCols, minRows, what) {
     if (!t) { return what; }
-    if (t.k < minCols) { return 'Preciso de pelo menos ' + minCols + ' colunas.'; }
-    if (t.rows.length < minRows) { return 'Preciso de pelo menos ' + minRows + ' linhas com números.'; }
+    if (t.k < minCols) { return T('Preciso de pelo menos ' + minCols + ' colunas.', 'At least ' + minCols + ' columns are needed.'); }
+    if (t.rows.length < minRows) { return T('Preciso de pelo menos ' + minRows + ' linhas com números.', 'At least ' + minRows + ' rows with numbers are needed.'); }
     return null;
   }
 
@@ -221,10 +224,10 @@
 
   /* --- Regressão linear simples --- */
   TOOLS.reglin = function (text, panel) {
-    var t = parseTable(text), msg = need(t, 2, 3, 'Cole duas colunas: x e y.');
+    var t = parseTable(text), msg = need(t, 2, 3, T('Cole duas colunas: x e y.', 'Paste two columns: x and y.'));
     if (msg) { return { msg: msg }; }
     var x = column(t, 0), y = column(t, 1), n = x.length, p = pearson(x, y);
-    if (!p.sxx) { return { msg: 'Todos os valores de x são iguais.' }; }
+    if (!p.sxx) { return { msg: T('Todos os valores de x são iguais.', 'All x values are equal.') }; }
     var b = p.sxy / p.sxx, a = p.my - b * p.mx, r2 = p.syy ? p.sxy * p.sxy / (p.sxx * p.syy) : 1;
     var sse = Math.max(0, p.syy - b * p.sxy), df = n - 2, s = Math.sqrt(sse / df), seB = s / Math.sqrt(p.sxx);
     var seA = s * Math.sqrt(1 / n + p.mx * p.mx / p.sxx), tB = seB ? b / seB : Infinity;
@@ -239,41 +242,42 @@
       html: '<p class="callout">' + esc(t.names[1]) + ' = <b>' + fmt(a) + '</b> ' + sign + ' <b>' + fmt(Math.abs(b)) + '</b> · ' + esc(t.names[0]) + '</p>' + pred +
         kv([
           ['n', n],
-          ['a (intercepto)', fmt(a) + ' <span class="small">EP ' + fmt(seA, 4) + '</span>'],
-          ['b (inclinação)', fmt(b) + ' <span class="small">EP ' + fmt(seB, 4) + '</span>'],
+          [T('a (intercepto)', 'a (intercept)'), fmt(a) + ' <span class="small">' + T('EP ', 'SE ') + fmt(seA, 4) + '</span>'],
+          [T('b (inclinação)', 'b (slope)'), fmt(b) + ' <span class="small">' + T('EP ', 'SE ') + fmt(seB, 4) + '</span>'],
           ['r²', fmt(r2)],
           ['r', fmt(p.r)],
-          ['Erro padrão residual', fmt(s)],
-          ['p de b (bilateral)', pfmt(pB)]
+          [T('Erro padrão residual', 'Residual standard error'), fmt(s)],
+          [T('p de b (bilateral)', 'p of b (two-sided)'), pfmt(pB)]
         ]) + warn(t) +
-        scatter(x, y, { line: { a: a, b: b }, xl: t.names[0], yl: t.names[1], label: 'Dispersão com reta de regressão' })
+        scatter(x, y, { line: { a: a, b: b }, xl: t.names[0], yl: t.names[1], label: T('Dispersão com reta de regressão', 'Scatter plot with regression line') })
     };
   };
 
   /* --- Correlação --- */
   TOOLS.correl = function (text) {
-    var t = parseTable(text), msg = need(t, 2, 3, 'Cole duas colunas: x e y.');
+    var t = parseTable(text), msg = need(t, 2, 3, T('Cole duas colunas: x e y.', 'Paste two columns: x and y.'));
     if (msg) { return { msg: msg }; }
     var x = column(t, 0), y = column(t, 1), n = x.length, p = pearson(x, y);
-    if (!p.sxx || !p.syy) { return { msg: 'Uma das colunas é constante: não há correlação a calcular.' }; }
+    if (!p.sxx || !p.syy) { return { msg: T('Uma das colunas é constante: não há correlação a calcular.', 'One column is constant: there is no correlation to compute.') }; }
     var r = p.r, tt = r * Math.sqrt((n - 2) / Math.max(1e-300, 1 - r * r)), pv = Math.abs(r) >= 1 ? 0 : pT(tt, n - 2);
     var rho = pearson(ranks(x), ranks(y)).r, ci = '—';
     if (n > 3 && Math.abs(r) < 1) {
       var z = Math.atanh(r), se = 1 / Math.sqrt(n - 3);
       ci = '[' + fmt(Math.tanh(z - 1.959964 * se), 4) + '; ' + fmt(Math.tanh(z + 1.959964 * se), 4) + ']';
     }
-    var a = Math.abs(r), força = a < 0.1 ? 'muito fraca' : a < 0.3 ? 'fraca' : a < 0.5 ? 'moderada' : a < 0.8 ? 'forte' : 'muito forte';
+    var a = Math.abs(r), idx = a < 0.1 ? 0 : a < 0.3 ? 1 : a < 0.5 ? 2 : a < 0.8 ? 3 : 4,
+      força = T(['muito fraca', 'fraca', 'moderada', 'forte', 'muito forte'][idx], ['very weak', 'weak', 'moderate', 'strong', 'very strong'][idx]);
     return {
-      html: '<p class="callout">r de Pearson = <b>' + fmt(r, 4) + '</b> (' + (r < 0 ? 'negativa' : 'positiva') + ' ' + força + ')</p>' +
+      html: '<p class="callout">' + T('r de Pearson', 'Pearson r') + ' = <b>' + fmt(r, 4) + '</b> (' + T(r < 0 ? 'negativa' : 'positiva', r < 0 ? 'negative' : 'positive') + ', ' + força + ')</p>' +
         kv([
           ['n', n],
           ['Pearson r', fmt(r)],
           ['r²', fmt(r * r)],
-          ['IC 95% de r', ci],
-          ['p (bilateral)', pfmt(pv)],
+          [T('IC 95% de r', '95% CI of r'), ci],
+          [T('p (bilateral)', 'p (two-sided)'), pfmt(pv)],
           ['Spearman ρ', fmt(rho)]
         ]) + warn(t) +
-        scatter(x, y, { xl: t.names[0], yl: t.names[1], label: 'Gráfico de dispersão' })
+        scatter(x, y, { xl: t.names[0], yl: t.names[1], label: T('Gráfico de dispersão', 'Scatter plot') })
     };
   };
 
@@ -281,16 +285,16 @@
   function sigmoid(z) { return 1 / (1 + Math.exp(-z)); }
 
   TOOLS.logit = function (text, panel) {
-    var t = parseTable(text), msg = need(t, 2, 6, 'Cole as variáveis (x) e, na última coluna, o resultado y com 0 e 1.');
+    var t = parseTable(text), msg = need(t, 2, 6, T('Cole as variáveis (x) e, na última coluna, o resultado y com 0 e 1.', 'Paste the predictors (x) and, in the last column, the outcome y as 0 and 1.'));
     if (msg) { return { msg: msg }; }
     var k = t.k - 1, n = t.rows.length, y = column(t, k);
-    if (y.some(function (v) { return v !== 0 && v !== 1; })) { return { msg: 'A última coluna (y) deve conter só 0 e 1.' }; }
+    if (y.some(function (v) { return v !== 0 && v !== 1; })) { return { msg: T('A última coluna (y) deve conter só 0 e 1.', 'The last column (y) must contain only 0 and 1.') }; }
     var n1 = sum(y), n0 = n - n1;
-    if (!n1 || !n0) { return { msg: 'y precisa ter 0 e 1. Agora só tem um dos dois.' }; }
+    if (!n1 || !n0) { return { msg: T('y precisa ter 0 e 1. Agora só tem um dos dois.', 'y needs both 0 and 1. It currently has only one of them.') }; }
     var cols = [], mu = [], sd = [];
     for (var j = 0; j < k; j++) {
       var c = column(t, j); cols.push(c); mu.push(mean(c)); sd.push(Math.sqrt(variance(c)));
-      if (!sd[j]) { return { msg: 'A variável "' + t.names[j] + '" é constante.' }; }
+      if (!sd[j]) { return { msg: T('A variável "' + t.names[j] + '" é constante.', 'The variable "' + t.names[j] + '" is constant.') }; }
     }
     var P = k + 1;
     var D = t.rows.map(function (r) { var row = [1]; for (var j = 0; j < k; j++) { row.push((r[j] - mu[j]) / sd[j]); } return row; });
@@ -320,7 +324,7 @@
     var cur = ll(beta), iter = 0, ok = false, Hf = null;
     for (iter = 1; iter <= 100; iter++) {
       var hg = hessian(beta), inv = inverse(hg.H);
-      if (!inv) { return { msg: 'As variáveis são colineares (uma é combinação das outras). Remova uma coluna.' }; }
+      if (!inv) { return { msg: T('As variáveis são colineares (uma é combinação das outras). Remova uma coluna.', 'The variables are collinear (one is a combination of the others). Remove a column.') }; }
       var delta = matVec(inv, hg.g), step = 1, nb, nl;
       for (var h = 0; h < 30; h++) {
         nb = beta.map(function (v, i) { return v + step * delta[i]; }); nl = ll(nb);
@@ -332,9 +336,9 @@
       if (change < 1e-9) { ok = true; break; }
       if (Math.max.apply(null, beta.map(Math.abs)) > 30) { break; }
     }
-    if (!ok) { return { msg: 'O modelo não convergiu. Costuma ser separação perfeita: algum x divide os 0 e 1 sem sobreposição.' }; }
+    if (!ok) { return { msg: T('O modelo não convergiu. Costuma ser separação perfeita: algum x divide os 0 e 1 sem sobreposição.', 'The model did not converge. This usually means perfect separation: some x splits the 0s and 1s with no overlap.') }; }
     var covS = inverse(hessian(beta).H);
-    if (!covS) { return { msg: 'Não foi possível estimar os erros padrão (variáveis colineares).' }; }
+    if (!covS) { return { msg: T('Não foi possível estimar os erros padrão (variáveis colineares).', 'Could not estimate the standard errors (collinear variables).') }; }
     // volta para a escala original
     var A = []; for (var i0 = 0; i0 < P; i0++) { A.push(new Array(P).fill(0)); }
     A[0][0] = 1; for (var j1 = 1; j1 < P; j1++) { A[0][j1] = -mu[j1 - 1] / sd[j1 - 1]; A[j1][j1] = 1 / sd[j1 - 1]; }
@@ -352,29 +356,29 @@
     var rk = ranks(scores), r1sum = 0, hit = 0;
     for (var i2 = 0; i2 < n; i2++) { if (y[i2]) { r1sum += rk[i2]; } if ((scores[i2] >= 0 ? 1 : 0) === y[i2]) { hit++; } }
     var auc = (r1sum - n1 * (n1 + 1) / 2) / (n1 * n0);
-    var names = ['(intercepto)'].concat(t.names.slice(0, k));
+    var names = [T('(intercepto)', '(intercept)')].concat(t.names.slice(0, k));
     var body = names.map(function (nm, i) {
       var se = Math.sqrt(cov[i][i]), z = b[i] / se, or = i ? fmt(Math.exp(b[i]), 4) + ' <span class="small">[' + fmt(Math.exp(b[i] - 1.959964 * se), 3) + '; ' + fmt(Math.exp(b[i] + 1.959964 * se), 3) + ']</span>' : '—';
       return '<tr><th scope="row">' + esc(nm) + '</th><td>' + fmt(b[i], 5) + '</td><td>' + fmt(se, 4) + '</td><td>' + fmt(z, 4) + '</td><td>' + pfmt(pZ(z)) + '</td><td>' + or + '</td></tr>';
     }).join('');
-    var out = '<table class="res res--grid"><thead><tr><th>Termo</th><th>Coef.</th><th>EP</th><th>z</th><th>p</th><th>Razão de chances [IC 95%]</th></tr></thead><tbody>' + body + '</tbody></table>' +
-      kv([['n (y = 1 / y = 0)', n + ' (' + n1 + ' / ' + n0 + ')'], ['Log-verossimilhança', fmt(cur, 6)], ['R² de McFadden', fmt(mcf, 4)], ['AUC', fmt(auc, 4)], ['Acurácia (corte 0,5)', fmt(hit / n * 100, 4) + '%'], ['Iterações', iter]]) + warn(t);
+    var out = '<table class="res res--grid"><thead><tr><th>' + T('Termo', 'Term') + '</th><th>Coef.</th><th>' + T('EP', 'SE') + '</th><th>z</th><th>p</th><th>' + T('Razão de chances [IC 95%]', 'Odds ratio [95% CI]') + '</th></tr></thead><tbody>' + body + '</tbody></table>' +
+      kv([['n (y = 1 / y = 0)', n + ' (' + n1 + ' / ' + n0 + ')'], [T('Log-verossimilhança', 'Log-likelihood'), fmt(cur, 6)], [T('R² de McFadden', 'McFadden R²'), fmt(mcf, 4)], ['AUC', fmt(auc, 4)], [T('Acurácia (corte 0,5)', 'Accuracy (0.5 cutoff)'), fmt(hit / n * 100, 4) + '%'], [T('Iterações', 'Iterations'), iter]]) + warn(t);
     if (k === 1) {
       var predIn = $('[data-pred]', panel);
       if (predIn && predIn.value.trim() !== '') {
         var xv = parseFloat(predIn.value.replace(',', '.'));
         if (isFinite(xv)) { out = '<p class="callout">P(y = 1 | ' + esc(t.names[0]) + ' = ' + fmt(xv) + ') = <b>' + fmt(sigmoid(b[0] + b[1] * xv) * 100, 4) + '%</b></p>' + out; }
       }
-      out += scatter(cols[0], y, { curve: function (xv) { return sigmoid(b[0] + b[1] * xv); }, ymin: 0, ymax: 1, xl: t.names[0], yl: 'P(' + t.names[1] + ' = 1)', label: 'Curva logística ajustada' });
+      out += scatter(cols[0], y, { curve: function (xv) { return sigmoid(b[0] + b[1] * xv); }, ymin: 0, ymax: 1, xl: t.names[0], yl: 'P(' + t.names[1] + ' = 1)', label: T('Curva logística ajustada', 'Fitted logistic curve') });
     } else {
-      out = '<p class="callout">Modelo com ' + k + ' variáveis. A razão de chances vale para +1 unidade da variável, com as demais fixas.</p>' + out;
+      out = '<p class="callout">' + T('Modelo com ' + k + ' variáveis. A razão de chances vale para +1 unidade da variável, com as demais fixas.', 'Model with ' + k + ' variables. The odds ratio applies to +1 unit of a variable, holding the others fixed.') + '</p>' + out;
     }
     return { html: out };
   };
 
   /* --- Estatística descritiva --- */
   TOOLS.descr = function (text) {
-    var t = parseTable(text), msg = need(t, 1, 2, 'Cole uma ou mais colunas de números.');
+    var t = parseTable(text), msg = need(t, 1, 2, T('Cole uma ou mais colunas de números.', 'Paste one or more columns of numbers.'));
     if (msg) { return { msg: msg }; }
     var series = [];
     for (var j = 0; j < t.k; j++) {
@@ -389,38 +393,39 @@
       });
     }
     var rows = [
-      ['n', function (d) { return d.n; }], ['Média', function (d) { return fmt(d.mean); }], ['Mediana', function (d) { return fmt(d.med); }],
+      ['n', function (d) { return d.n; }], [T('Média', 'Mean'), function (d) { return fmt(d.mean); }], [T('Mediana', 'Median'), function (d) { return fmt(d.med); }],
       ['Q1', function (d) { return fmt(d.q1); }], ['Q3', function (d) { return fmt(d.q3); }], ['IQR', function (d) { return fmt(d.iqr); }],
-      ['Mínimo', function (d) { return fmt(d.min); }], ['Máximo', function (d) { return fmt(d.max); }],
-      ['Desvio padrão (amostral)', function (d) { return fmt(d.sd); }], ['Desvio padrão (populacional)', function (d) { return fmt(d.sdp); }],
-      ['Variância (amostral)', function (d) { return fmt(d.var); }],
-      ['Coef. de variação', function (d) { return d.mean ? fmt(Math.abs(d.sd / d.mean) * 100, 4) + '%' : '—'; }],
-      ['Outliers (1,5 × IQR)', function (d) { return d.out.length ? d.out.map(function (x) { return fmt(x); }).join('; ') : 'nenhum'; }]
+      [T('Mínimo', 'Minimum'), function (d) { return fmt(d.min); }], [T('Máximo', 'Maximum'), function (d) { return fmt(d.max); }],
+      [T('Desvio padrão (amostral)', 'Standard deviation (sample)'), function (d) { return fmt(d.sd); }], [T('Desvio padrão (populacional)', 'Standard deviation (population)'), function (d) { return fmt(d.sdp); }],
+      [T('Variância (amostral)', 'Variance (sample)'), function (d) { return fmt(d.var); }],
+      [T('Coef. de variação', 'Coefficient of variation'), function (d) { return d.mean ? fmt(Math.abs(d.sd / d.mean) * 100, 4) + '%' : '—'; }],
+      [T('Outliers (1,5 × IQR)', 'Outliers (1.5 × IQR)'), function (d) { return d.out.length ? d.out.map(function (x) { return fmt(x); }).join('; ') : T('nenhum', 'none'); }]
     ];
     var table = '<table class="res res--grid"><thead><tr><th></th>' + series.map(function (d) { return '<th>' + esc(d.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + series.map(function (d) { return '<td>' + r[1](d) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
     return {
       html: table + warn(t) + boxplot(series) +
-        '<p class="small">Boxplot: caixa de Q1 a Q3, traço da mediana, + na média, hastes até 1,5 × IQR e círculos nos outliers. Quartis por interpolação linear (método 7, o mesmo de R e NumPy).</p>'
+        '<p class="small">' + T('Boxplot: caixa de Q1 a Q3, traço da mediana, + na média, hastes até 1,5 × IQR e círculos nos outliers. Quartis por interpolação linear (método 7, o mesmo de R e NumPy).', 'Boxplot: box from Q1 to Q3, line at the median, + at the mean, whiskers up to 1.5 × IQR and circles at outliers. Quartiles by linear interpolation (method 7, same as R and NumPy).') + '</p>'
     };
   };
 
   /* ---------- Exemplos ---------- */
-  var T = '\t';
+  var TAB = '\t';
   var EXAMPLES = {
-    reglin: ['x', 'y'].join(T) + '\n' + [[1, 2.3], [2, 3.1], [3, 6.8], [4, 7.2], [5, 10.9], [6, 11.4], [7, 14.6], [8, 15.2], [9, 19.1], [10, 19.4]].map(function (r) { return r.join(T); }).join('\n'),
-    correl: ['altura', 'peso'].join(T) + '\n' + [[150, 50], [155, 54], [160, 58], [160, 62], [165, 61], [170, 69], [172, 66], [175, 70], [180, 78], [185, 82]].map(function (r) { return r.join(T); }).join('\n'),
-    logit: ['horas', 'aprovado'].join(T) + '\n' + [[0.5, 0], [0.75, 0], [1, 0], [1.25, 0], [1.5, 0], [1.75, 0], [1.75, 1], [2, 0], [2.25, 1], [2.5, 0], [2.75, 1], [3, 0], [3.25, 1], [3.5, 0], [4, 1], [4.25, 1], [4.5, 1], [4.75, 1], [5, 1], [5.5, 1]].map(function (r) { return r.join(T); }).join('\n'),
-    descr: ['A', 'B'].join(T) + '\n' + [[12, 20], [15, 22], [14, 19], [10, 25], [18, 24], [16, 23], [13, 21], [15, 26], [14, 22], [41, 24]].map(function (r) { return r.join(T); }).join('\n')
+    reglin: ['x', 'y'].join(TAB) + '\n' + [[1, 2.3], [2, 3.1], [3, 6.8], [4, 7.2], [5, 10.9], [6, 11.4], [7, 14.6], [8, 15.2], [9, 19.1], [10, 19.4]].map(function (r) { return r.join(TAB); }).join('\n'),
+    correl: ['altura', 'peso'].join(TAB) + '\n' + [[150, 50], [155, 54], [160, 58], [160, 62], [165, 61], [170, 69], [172, 66], [175, 70], [180, 78], [185, 82]].map(function (r) { return r.join(TAB); }).join('\n'),
+    logit: ['horas', 'aprovado'].join(TAB) + '\n' + [[0.5, 0], [0.75, 0], [1, 0], [1.25, 0], [1.5, 0], [1.75, 0], [1.75, 1], [2, 0], [2.25, 1], [2.5, 0], [2.75, 1], [3, 0], [3.25, 1], [3.5, 0], [4, 1], [4.25, 1], [4.5, 1], [4.75, 1], [5, 1], [5.5, 1]].map(function (r) { return r.join(TAB); }).join('\n'),
+    descr: ['A', 'B'].join(TAB) + '\n' + [[12, 20], [15, 22], [14, 19], [10, 25], [18, 24], [16, 23], [13, 21], [15, 26], [14, 22], [41, 24]].map(function (r) { return r.join(TAB); }).join('\n')
   };
 
   /* ---------- Ligação com a página ---------- */
   function run(panel) {
+    EN = !!(window.VZ && VZ.lang && VZ.lang() === 'en');
     var input = $('textarea', panel), out = $('.out', panel), fn = TOOLS[panel.getAttribute('data-tool')];
     var text = input.value;
-    if (!text.trim()) { out.innerHTML = '<p class="small">Cole os dados acima, ou use “Exemplo”.</p>'; return; }
+    if (!text.trim()) { out.innerHTML = '<p class="small">' + T('Cole os dados acima, ou use “Exemplo”.', 'Paste your data above, or use “Example”.') + '</p>'; return; }
     var res;
-    try { res = fn(text, panel); } catch (e) { res = { msg: 'Não consegui calcular com esses dados.' }; }
+    try { res = fn(text, panel); } catch (e) { res = { msg: T('Não consegui calcular com esses dados.', 'Could not compute with this data.') }; }
     out.innerHTML = res.msg ? '<p class="err">' + esc(res.msg) + '</p>' : res.html;
   }
 
@@ -441,11 +446,13 @@
     var bar = document.createElement('div');
     bar.className = 'subtabs';
     bar.setAttribute('role', 'group');
-    bar.setAttribute('aria-label', 'Ferramentas');
+    bar.setAttribute('aria-label', 'Ferramentas / Tools');
+    var tabBtns = [];
+    function relabel() { tabBtns.forEach(function (b, i) { b.textContent = (window.VZ && VZ.lang() === 'en' && panels[i].getAttribute('data-label-en')) || panels[i].getAttribute('data-label'); }); }
     panels.forEach(function (panel, i) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.textContent = panel.getAttribute('data-label');
+      tabBtns.push(b);
       b.addEventListener('click', function () { select(i); });
       bar.appendChild(b);
     });
@@ -454,7 +461,9 @@
       panels.forEach(function (p, j) { p.hidden = j !== i; });
       $$('button', bar).forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
     }
+    relabel();
     select(0);
+    document.addEventListener('vz:lang', function () { panels.forEach(run); relabel(); });
   }
 
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
