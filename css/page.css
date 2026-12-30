@@ -35,10 +35,10 @@
 .page[hidden] { display: none; }
 
 .page h1 { position: relative; overflow: hidden; margin: 0 0 12px; padding: 9px 16px; font: 300 26px/1.2 "Segoe UI", "Frutiger", sans-serif; color: #fff; text-shadow: 0 1px 3px rgba(0,70,120,.7);
-  background: linear-gradient(115deg, #1b86d3 0%, #3fb9ee 55%, #5fd08a 100%); border: 1px solid #1b6fb0; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,80,140,.3), inset 0 1px 0 rgba(255,255,255,.7); }
+  background: linear-gradient(115deg, #17588f 0%, #2a7fc0 60%, #4aa3d8 100%); border: 1px solid #124a78; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,80,140,.3), inset 0 1px 0 rgba(255,255,255,.7); }
 .page h1::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50%; background: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.12)); border-radius: 12px 12px 40% 40% / 12px 12px 14px 14px; pointer-events: none; }
 .page h1 small { font-size: 14px; opacity: .9; }
-.page h2 { margin: 20px 0 6px; padding-bottom: 3px; font: 600 16px "Segoe UI", sans-serif; color: #0b6aa6; border-bottom: 2px solid; border-image: linear-gradient(90deg, #5cc4f2, #8fe06a 60%, transparent) 1; }
+.page h2 { margin: 20px 0 6px; padding-bottom: 3px; font: 600 16px "Segoe UI", sans-serif; color: #0b6aa6; border-bottom: 2px solid; border-image: linear-gradient(90deg, #2a7fc0, #9cc7e4 60%, transparent) 1; }
 .lead { margin: 0 0 12px; font-size: 14px; }
 .small { font-size: 11.5px; color: #4d7389; }
 .content a:not(.btn) { color: #0a7ac0; }
@@ -64,7 +64,7 @@ tr:nth-child(even) td { background: #f8fcff; }
 .box h2 { margin: 10px 0 4px; border: 0; font-size: 15px; }
 .arrows { margin: 0; padding: 0; list-style: none; }
 .arrows li { position: relative; padding: 3px 0 3px 20px; }
-.arrows li::before, .projlist li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff 0 14%, #9bf07a 15%, #2fa13c 75%); box-shadow: 0 1px 2px rgba(0,70,20,.45); }
+.arrows li::before, .projlist li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff 0 14%, #6fb4dc 15%, #1b5f96 75%); box-shadow: 0 1px 2px rgba(0,40,80,.45); }
 
 /* projetos: lista simples */
 .projlist { margin: 4px 0 8px; padding: 0; list-style: none; }
@@ -113,13 +113,13 @@ tr:nth-child(even) td { background: #f8fcff; }
 .note .when { display: block; font-size: 12px; font-weight: bold; color: #6b5a10; }
 .note h3 { margin: 2px 0 5px; font: bold 15px/1.2 "Comic Sans MS", "Segoe Print", cursive; }
 .note p { margin: 0; }
-.note:nth-child(5n+2) { background: #ffb7c5; --r: 2.2deg; }
+.note:nth-child(5n+2) { background: #fff3b0; --r: 2.2deg; }
 .note:nth-child(5n+3) { background: #a8e6cf; --r: -1.2deg; }
 .note:nth-child(5n+4) { background: #a7d8ff; --r: 1.8deg; }
 .note:nth-child(5n+5) { background: #ffd8a8; --r: -2.6deg; }
 .note:nth-child(7n+4) { --r: 3deg; }
-.note--now { background: #b8f08a !important; outline: 2px dashed #3d7a1a; outline-offset: -6px; }
-.note--now .when { color: #2f6a10; text-transform: uppercase; }
+.note--now { background: #c9e8ff !important; outline: 2px dashed #1b5f96; outline-offset: -6px; }
+.note--now .when { color: #124a78; text-transform: uppercase; }
 
 /* ---------- Telas pequenas ---------- */
 @media (max-width: 900px) {

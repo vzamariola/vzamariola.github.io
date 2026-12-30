@@ -113,7 +113,7 @@
 .as-text { margin: 0; min-height: 1.45em; }
 .as-opts { list-style: none; margin: 8px 0 0; padding: 0; }
 .as-opts button { position: relative; display: block; width: 100%; padding: 3px 4px 3px 19px; border: 0; border-radius: 6px; background: none; text-align: left; color: #0b5d94; font: inherit; cursor: pointer; }
-.as-opts button::before { content: ""; position: absolute; left: 3px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff 0 14%, #9bf07a 15%, #2fa13c 75%); box-shadow: 0 1px 2px rgba(0,70,20,.4); }
+.as-opts button::before { content: ""; position: absolute; left: 3px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff 0 14%, #6fb4dc 15%, #1b5f96 75%); box-shadow: 0 1px 2px rgba(0,40,80,.4); }
 .as-opts button:hover, .as-opts button:focus-visible { background: linear-gradient(#f4fbff, #d6effc); color: #08324d; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

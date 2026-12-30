@@ -53,58 +53,52 @@
     bequer: {
       name: 'Béquer', svg: BEQUER_SVG, other: 'caramelo',
       label: 'o Béquer',
-      greetFirst: 'Olá! Eu sou o Béquer, o assistente desta página. Posso te guiar pelo portfólio do Vini?',
-      greetBack: 'Oi de novo! O que vamos ver hoje?',
-      menu: 'O que você gostaria de fazer?',
-      summon: 'Chamou? Eu já estava borbulhando de curiosidade.',
-      swap: 'Agora sou eu, o Béquer. Sou de vidro, então vá com calma.',
-      bye: 'Tudo bem! Me chame pelo orbe verde quando precisar.',
-      trash: ['A lixeira está vazia. Descarte feito com responsabilidade.', 'Vazia! Aqui o lixo é reciclado.'],
-      close: ['Fechar a internet? Isso não está no protocolo.', 'Essa janela não fecha. Já testei em laboratório.', 'Se fechar, eu fico sozinho no frasco.'],
-      wake: ['Hm? Eu estava decantando.', 'Voltou! Eu estava sonhando com uma reação perfeita.', 'Opa! Cochilei. Estava em repouso.'],
+      greetFirst: 'Sou o Béquer, assistente desta página. Posso indicar uma seção.',
+      greetBack: 'Qual seção você quer ver?',
+      menu: 'Para onde vamos?',
+      summon: 'Pois não.',
+      swap: 'Béquer à disposição.',
+      bye: 'Certo. Para me chamar de volta, use o menu iniciar.',
+      trash: ['A lixeira está vazia.'],
+      close: ['A janela não fecha. Para sair, use Desligar no menu iniciar.', 'Esta janela fica aberta.'],
+      wake: ['Voltei.', 'Pronto.'],
       jokes: [
-        'Nos meus logs, café e código aparecem juntos.',
-        'Na dúvida, dilua o problema. Em partes, fica mais fácil.',
         'Hipótese: café melhora o código. Ainda estou coletando dados.',
-        'Sou feito de vidro e de boas intenções.',
-        'Só esquento quando a página demora a carregar.'
+        'Sou feito de vidro. Prefira não me derrubar.'
       ],
       pages: {
-        inicio: ['O orbe verde lá embaixo abre o menu com todas as páginas.', 'Pode me arrastar pela tela. Eu aguento.'],
-        trajetoria: ['Passa o mouse nos post-its. Eles gostam de atenção.', 'Uma década em post-its.'],
-        curriculo: ['Este é o resumo. A história completa está na Trajetória, em post-its.'],
-        projetos: ['Alguns projetos estão em obras. Capacete é item de segurança.', 'O Vini constrói um destes sem IA. Adivinha qual.'],
-        zamaz: ['Fotos! Eu trouxe a câmera. O foco está ótimo.'],
-        contato: ['O LinkedIn é o caminho mais rápido. Eu fico aqui de plantão.']
+        inicio: ['O menu iniciar lista todas as seções.'],
+        trajetoria: ['Passe o mouse sobre um post-it para ampliá-lo.'],
+        curriculo: ['Este é o resumo. A trajetória mostra o mesmo percurso em linha do tempo.'],
+        projetos: ['Queen of Side Quests é o projeto feito sem IA.'],
+        zamaz: ['Fotografia autoral, sob o nome zamaz.'],
+        contato: ['O LinkedIn é o canal mais rápido.']
       },
       acc: { projetos: 'hat', zamaz: 'camera' }
     },
     caramelo: {
       name: 'Caramelo', svg: CARAMELO_SVG, other: 'bequer',
       label: 'o Caramelo',
-      greetFirst: 'Au! Eu sou o Caramelo, o vira-lata oficial desta página. Farejei um visitante! Quer ver o currículo ou os projetos do Vini?',
-      greetBack: 'Au au! Você voltou! Já sentei, já levantei, já sentei de novo.',
-      menu: 'Au? O que vamos farejar?',
-      summon: 'Au! Alguém me chamou? Eu estava cheirando um poste.',
-      swap: 'Au! Agora sou eu, o Caramelo. Prometo não enterrar o currículo.',
-      bye: 'Tá bom, tá bom. Vou dar uma volta. Me chama pelo orbe verde!',
-      trash: ['Au! Tinha um osso aqui. Agora não tem mais.', 'Lixeira vazia. Eu já mexi nela.'],
-      close: ['Au! Não fecha! Quem vai brincar comigo?', 'Essa janela não fecha. Eu tentei morder, não deu.', 'Fechar? Só se for para passear.'],
-      wake: ['Au? Cochilei com a língua de fora.', 'Voltou! Eu estava sonhando com um pombo.', 'Acordei! Alguém falou “passear”?'],
+      greetFirst: 'Sou o Caramelo, o assistente alternativo. Quer ver o currículo ou os projetos?',
+      greetBack: 'Você voltou. O que vamos ver?',
+      menu: 'O que você procura?',
+      summon: 'Aqui.',
+      swap: 'Caramelo à disposição.',
+      bye: 'Certo. Para me chamar de volta, use o menu iniciar.',
+      trash: ['A lixeira está vazia.'],
+      close: ['A janela não fecha. Para sair, use Desligar no menu iniciar.', 'Esta janela fica aberta.'],
+      wake: ['Voltei.', 'Pronto.'],
       jokes: [
-        'Sou vira-lata caramelo: compatível com Windows, Mac e Linux, desde que tenha petisco.',
-        'Minha técnica de produtividade: ignorar a tarefa chata e correr atrás da bola.',
-        'Cheirei o código: tem cheiro de café e de Python.',
-        'Fun fact: eu não tenho bugs, só tenho pulgas.',
-        'Se estiver difícil, dê uma volta. O código espera, e a bola também.'
+        'Sou vira-lata caramelo: compatível com qualquer sistema, desde que tenha petisco.',
+        'Cheirei o código: tem cheiro de café e de Python.'
       ],
       pages: {
-        inicio: ['Seja bem-vindo! Posso sentar? Já sentei.', 'O orbe verde leva a qualquer página. Ao quintal, não.'],
-        trajetoria: ['Au! Post-its! Não posso comer, né?', 'O post-it de 2024 cheira a R$10M de estoque.'],
-        curriculo: ['Cheirei o currículo: Python, SQL, machine learning. Cheiro bom.'],
-        projetos: ['Enterrei alguns projetos no quintal. Estes aqui eu desenterrei para você.', 'Um destes o Vini constrói sem IA. Dá para farejar o esforço.'],
-        zamaz: ['Fotos! Eu saio bem de rabo balançando.'],
-        contato: ['Manda mensagem! Eu mesmo entregaria, mas me distraio com pombo.']
+        inicio: ['O menu iniciar lista todas as seções.'],
+        trajetoria: ['Passe o mouse sobre um post-it para ampliá-lo.'],
+        curriculo: ['Python, SQL e machine learning são o centro do currículo.'],
+        projetos: ['Um destes projetos o Vini constrói sem IA: Queen of Side Quests.'],
+        zamaz: ['Fotografia autoral, sob o nome zamaz.'],
+        contato: ['O LinkedIn é o canal mais rápido.']
       },
       acc: {}
     }
