@@ -172,7 +172,7 @@
             </ul>
           </div>
           <div class="panel panel--center">
-            <div class="photo" role="img" aria-label="Espaço reservado para foto">[em breve: uma foto minha]</div>
+            <img class="photo" src="assets/vini.jpg" width="165" height="220" alt="Vini sentado numa balaustrada, com uma câmera na mão e casas e árvores ao fundo">
           </div>
           <div class="panel panel--center">
             <p class="counter-label">Suas visitas a esta página</p>
@@ -230,8 +230,8 @@
               <h1 id="h-curriculo">Vinícius Zamariola</h1>
               <button type="button" class="btn noprint" data-action="print"><svg width="16" height="16"><use href="#i-print"/></svg>Imprimir / salvar PDF</button>
             </div>
-            <p class="cv__role">Cientista de Dados · Machine Learning · Automação</p>
-            <p class="cv__contact">vzamariola.github.io · github.com/vzamariola · linkedin.com/in/vinicius-zamariola · instagram.com/zamaz.jpg</p>
+            <p class="cv__role">Cientista de Dados</p>
+            <p class="cv__contact">Mogi Guaçu, SP · vzamariola.github.io · github.com/vzamariola · linkedin.com/in/vinicius-zamariola · instagram.com/zamaz.jpg</p>
 
             <h2>Perfil</h2>
             <p>Cientista de dados na Sylvamo, com modelos de ML em produção e foco em decisões de negócio. Construí um sistema recomendador de estoque que reduziu R$10M de capital ocioso, projetei a curva de demanda de papel com modelos estatísticos que o time comercial usa na estratégia e automatizei a apuração de preços, de dias para minutos. Trabalho com Python, SQL e Power BI, e com paixão por machine learning levo análises com boa comunicação para stakeholders técnicos e não técnicos. Inglês avançado (C1).</p>
@@ -330,14 +330,14 @@
               <h2>Revelaria <small>para fotógrafos</small></h2>
               <p>Fábrica de álbuns digitais: o fotógrafo sobe fotos em lote (com compressão no navegador), cria galerias elegantes e compartilha com os clientes, com senha opcional e download em ZIP. O modelo de negócio é por galerias no ar, sem cobrança por GB. As fotos são servidas por um Worker da Cloudflare com bucket R2, que valida o login e a senha do álbum. Tem também um app desktop auxiliar em Python para tratar as fotos.</p>
               <p class="stack"><span>Vue 3</span><span>TypeScript</span><span>Tailwind</span><span>Firebase</span><span>Cloudflare Workers + R2</span><span>Python</span><span>OpenCV</span></p>
-              <p class="small todo">[adicionar link do site, se for público]</p>
+              <p><a class="btn" href="https://revelaria.com.br" target="_blank" rel="noopener">Abrir revelaria.com.br</a></p>
             </article>
 
             <article class="proj">
               <h2>Verteo <small>consultoria de estoques</small></h2>
               <p>Plataforma da Verteo Consultoria (otimização de estoques e capital de giro): site institucional pré-renderizado para SEO, área do cliente e painel administrativo.</p>
               <p class="stack"><span>Vue 3</span><span>TypeScript</span><span>Tailwind</span><span>Firebase</span></p>
-              <p class="small todo">[adicionar link do site, se for público]</p>
+              <p class="soon">🚧 Site em breve</p>
             </article>
 
             <article class="proj">
@@ -351,7 +351,7 @@
               <h2>SEM <small>contador de marcos</small></h2>
               <p>Contador de dias “sem…” qualquer coisa: crie o seu, escolha entre 4 temas visuais e qualquer cor, e compartilhe por link. O contador viaja dentro do próprio link, então ver o de outra pessoa nunca apaga o seu. Nasceu de um projeto no Claude Design e virou app de verdade.</p>
               <p class="stack"><span>Vue 3</span><span>TypeScript</span><span>Tailwind 4</span><span>Vite</span></p>
-              <p class="small todo">[adicionar link do app, se for público]</p>
+              <p><a class="btn" href="https://contadordesde.web.app/" target="_blank" rel="noopener">Abrir o contador</a></p>
             </article>
 
             <article class="proj">
@@ -376,13 +376,17 @@
           <!-- ============ ZAMAZ ============ -->
           <section id="zamaz" class="page" data-title="zamaz · fotografia" aria-labelledby="h-zamaz" hidden>
             <h1 id="h-zamaz">zamaz <small>fotografia</small></h1>
-            <p class="lead">zamaz é o nome que uso na fotografia. É o lado do Vini que olha para a cidade, para as pessoas e para a luz.</p>
+            <p class="lead">zamaz é o nome que uso na fotografia.</p>
             <p><a class="btn" href="https://www.instagram.com/zamaz.jpg" target="_blank" rel="noopener">Ver @zamaz.jpg no Instagram</a></p>
 
-            <div class="construction">
-              <b>🚧 Em construção</b>
-              <p>Aqui vai ter a pasta “Minhas Imagens”, com uma seleção de fotos. Enquanto isso, o portfólio vive no Instagram.</p>
+            <h2>Minhas Imagens</h2>
+            <div class="gallery">
+              <figure>
+                <img src="assets/zamaz-01.jpg" width="360" height="480" loading="lazy" alt="Vini sentado numa balaustrada, com uma câmera na mão, em frente a casas de telhado laranja e árvores">
+                <figcaption>zamaz-01.jpg</figcaption>
+              </figure>
             </div>
+            <p class="small">Mais fotos em breve. Enquanto isso, o portfólio vive no <a href="https://www.instagram.com/zamaz.jpg" target="_blank" rel="noopener">Instagram</a>.</p>
 
             <p>Também construo ferramentas para quem fotografa: veja a <a href="#projetos">Revelaria</a> e o site de eventos da <a href="https://veritez.web.app/" target="_blank" rel="noopener">Veritez</a>.</p>
           </section>
