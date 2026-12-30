@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 72 68">
+  <defs><clipPath id="bq"><path d="M25 8V25L9 52Q6 59 14 59H50Q58 59 55 52L39 25V8Z"/></clipPath></defs>
+  <g stroke="#111" stroke-width="2" stroke-linejoin="round">
+    <path fill="#eaf7ff" d="M25 8V25L9 52Q6 59 14 59H50Q58 59 55 52L39 25V8Z"/>
+    <g clip-path="url(#bq)" stroke="none"><path fill="#63c69a" d="M0 40q8-5 16 0t16 0t16 0t16 0V64H0Z"/></g>
+    <path fill="none" d="M25 8V25L9 52Q6 59 14 59H50Q58 59 55 52L39 25V8Z"/>
+    <rect fill="#eaf7ff" x="22" y="4" width="20" height="6" rx="2.5"/>
+    <circle fill="#fff" cx="31" cy="34" r="2.2" stroke-width="1.2"/>
+    <circle fill="#fff" cx="35" cy="28" r="1.6" stroke-width="1.2"/>
+    <ellipse fill="#f08a7e" opacity=".7" stroke="none" cx="19.5" cy="51" rx="3" ry="1.8"/>
+    <ellipse fill="#f08a7e" opacity=".7" stroke="none" cx="44.5" cy="51" rx="3" ry="1.8"/>
+    <ellipse fill="#111" stroke="none" cx="26" cy="47" rx="1.9" ry="2.4"/>
+    <ellipse fill="#111" stroke="none" cx="38" cy="47" rx="1.9" ry="2.4"/>
+    <path fill="none" stroke-width="1.6" stroke-linecap="round" d="M29 51.5q3 3 6 0"/>
+  </g>
+</svg>

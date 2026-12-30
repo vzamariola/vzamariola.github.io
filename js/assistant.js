@@ -1,5 +1,5 @@
 /* ==========================================================
-   assistant.js — os assistentes: Taquito (do TheTaskos) e
+   assistant.js — os assistentes: Béquer (um frasco de laboratório) e
    Caramelo (um vira-lata caramelo, original deste site).
    Clique para conversar, arraste para mover, durma quando
    ninguém mexe. Para trocar falas, edite o objeto CHARS.
@@ -11,20 +11,23 @@
   if (!VZ) { return; }
   var reduce = VZ.reduceMotion;
 
-  /* ---------- Desenhos (SVG em linha, mesmo traço grosso do TheTaskos) ---------- */
-  var TAQUITO_SVG =
-    '<svg class="ch ch--taquito" viewBox="-6 -16 76 70" aria-hidden="true" focusable="false"><g transform="rotate(-14 32 26)">' +
-    '<path class="meat" d="M7 19c6-3 12 1 18-2s12 1 18-2 10 1 14 2v4H7z"/>' +
-    '<path class="lettuce" d="M5 18c2-6 6-6 8-2 2-6 7-6 9-1 2-6 7-6 9-1 2-6 7-6 9-1 2-6 7-6 9-1 2-5 6-5 8 1L59 20H5z"/>' +
-    '<circle class="tomato" cx="18" cy="12" r="2.8"/><circle class="tomato" cx="33" cy="10.5" r="2.8"/><circle class="tomato" cx="47" cy="12.5" r="2.8"/>' +
-    '<path class="shell" d="M4 18A28 26 0 0 0 60 18Z"/>' +
-    '<ellipse class="cheek" cx="20" cy="31" rx="3" ry="1.8"/><ellipse class="cheek" cx="44" cy="31" rx="3" ry="1.8"/>' +
-    '<g class="eyes"><ellipse class="eye" cx="26" cy="26.5" rx="1.9" ry="2.4"/><ellipse class="eye" cx="38" cy="26.5" rx="1.9" ry="2.4"/></g>' +
-    '<g class="eyes-closed"><path class="line" d="M23.8 27q2.2 2 4.4 0M35.8 27q2.2 2 4.4 0"/></g>' +
-    '<path class="line m-smile" d="M29 31.5q3 3 6 0"/><path class="m-open" d="M29 31.2q3 6 6 0z"/><path class="line m-worry" d="M29 34q3-3 6 0"/>' +
-    '<g class="phones"><path class="band" d="M6 21C5-6 59-6 58 21"/><rect class="cup" x="1" y="15" width="9" height="13" rx="4"/><rect class="cup" x="54" y="15" width="9" height="13" rx="4"/></g>' +
-    '<g class="hat"><path class="hat-dome" d="M16 9C16-6 48-6 48 9Z"/><path class="line" d="M32-3.5V9"/><rect class="hat-dome" x="10" y="7.5" width="44" height="4.5" rx="2.2"/></g>' +
-    '</g></svg>';
+  /* ---------- Desenhos (SVG em linha, traço grosso) ---------- */
+  var BEQUER_SVG =
+    '<svg class="ch ch--bequer" viewBox="-4 -12 72 72" aria-hidden="true" focusable="false">' +
+    '<defs><clipPath id="bq-clip"><path d="M25 8V25L9 52Q6 59 14 59H50Q58 59 55 52L39 25V8Z"/></clipPath></defs>' +
+    '<path class="glass" d="M25 8V25L9 52Q6 59 14 59H50Q58 59 55 52L39 25V8Z"/>' +
+    '<g clip-path="url(#bq-clip)"><g class="liquid"><path class="liquid-fill" d="M-32 40q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0V64H-32Z"/></g></g>' +
+    '<path class="glass-line" d="M25 8V25L9 52Q6 59 14 59H50Q58 59 55 52L39 25V8Z"/>' +
+    '<rect class="glass" x="22" y="4" width="20" height="6" rx="2.5"/>' +
+    '<path class="shine" d="M28.5 12V22"/>' +
+    '<circle class="bub b1" cx="31" cy="36" r="2.2"/><circle class="bub b2" cx="35" cy="36" r="1.6"/><circle class="bub b3" cx="32" cy="36" r="1.2"/>' +
+    '<ellipse class="cheek" cx="19.5" cy="51" rx="3" ry="1.8"/><ellipse class="cheek" cx="44.5" cy="51" rx="3" ry="1.8"/>' +
+    '<g class="eyes"><ellipse class="eye" cx="26" cy="47" rx="1.9" ry="2.4"/><ellipse class="eye" cx="38" cy="47" rx="1.9" ry="2.4"/></g>' +
+    '<g class="eyes-closed"><path class="line" d="M23.8 47.5q2.2 2 4.4 0M35.8 47.5q2.2 2 4.4 0"/></g>' +
+    '<path class="line m-smile" d="M29 51.5q3 3 6 0"/><path class="m-open" d="M29 51.2q3 6 6 0z"/><path class="line m-worry" d="M29 54q3-3 6 0"/>' +
+    '<g class="hat"><path class="hat-dome" d="M22 5C22-8 42-8 42 5Z"/><path class="line" d="M32-4.5V5"/><rect class="hat-dome" x="17" y="3.5" width="30" height="4.5" rx="2.2"/></g>' +
+    '<g class="camera"><rect class="cam-body" x="42" y="44" width="16" height="11" rx="2.4"/><rect class="cam-body" x="46" y="41.5" width="6" height="3.5" rx="1"/><circle class="cam-lens" cx="50" cy="49.5" r="3.6"/><circle class="cam-glint" cx="51" cy="48.5" r=".9"/></g>' +
+    '</svg>';
 
   var CARAMELO_SVG =
     '<svg class="ch ch--caramelo" viewBox="-6 -2 76 68" aria-hidden="true" focusable="false">' +
@@ -47,39 +50,37 @@
 
   /* ---------- Falas ---------- */
   var CHARS = {
-    taquito: {
-      name: 'Taquito', svg: TAQUITO_SVG, other: 'caramelo',
-      label: 'o Taquito',
-      greetFirst: 'Olá! Eu sou o Taquito, o assistente desta página. Parece que você está visitando o portfólio do Vini. Posso ajudar?',
-      greetBack: 'Oi de novo! Voltou para ver o quê hoje?',
+    bequer: {
+      name: 'Béquer', svg: BEQUER_SVG, other: 'caramelo',
+      label: 'o Béquer',
+      greetFirst: 'Olá! Eu sou o Béquer, o assistente desta página. Posso te guiar pelo portfólio do Vini?',
+      greetBack: 'Oi de novo! O que vamos ver hoje?',
       menu: 'O que você gostaria de fazer?',
-      summon: 'Chamou? Taco simples ou com recheio extra?',
-      swap: 'Troca feita! Agora é o Taquito: um taco com opinião.',
-      bye: 'Tudo bem! Se precisar, é só me chamar no iniciar.',
-      trash: ['A lixeira está vazia. Aqui só se joga fora tarefa concluída.', 'Vazia! Eu não jogo nada fora. Só guardo no prato.'],
-      close: ['Fechar a internet? Eu bem que gostaria. Hoje não.', 'Se fechar, eu fico sozinho aqui. Não faz isso.', 'Essa janela é teimosa. Tenta o X do navegador de verdade.'],
-      wake: ['Hm? Eu estava só descansando os olhos.', 'Voltou! Eu estava sonhando com guacamole.', 'Opa! Cochilei. Cada tarefa concluída vale uma soneca.'],
+      summon: 'Chamou? Eu já estava borbulhando de curiosidade.',
+      swap: 'Agora sou eu, o Béquer. Cuidado: frágil, mas simpático.',
+      bye: 'Tudo bem! Me chame no iniciar quando precisar.',
+      trash: ['A lixeira está vazia. Descarte feito com responsabilidade.', 'Vazia! Aqui o lixo é reciclado.'],
+      close: ['Fechar a internet? Isso não está no protocolo.', 'Essa janela não fecha. Já testei em laboratório.', 'Se fechar, eu fico sozinho no frasco.'],
+      wake: ['Hm? Eu estava decantando.', 'Voltou! Eu estava sonhando com uma reação perfeita.', 'Opa! Cochilei. Estava em repouso.'],
       jokes: [
-        'Cada tarefa concluída vale um taco imaginário.',
-        '25 minutos de foco. Depois, café.',
-        'Sua lista não precisa estar zerada para você descansar.',
-        'the taskos ≈ the tacos. O trocadilho é assumido.',
-        'Tá pesado? Vamos por partes. Escolhe uma coisa só. Eu fico aqui do lado.',
-        'Feito no Brasil sil sil.',
-        'Dica de bem-estar: levante, alongue e beba água. Pode ser com limão.'
+        'Correlação não é causalidade. Mas café e código andam juntos.',
+        'Na dúvida, dilua o problema. Em partes, fica mais fácil.',
+        'Hipótese: todo mundo trabalha melhor depois de um café. Ainda estou coletando dados.',
+        'Eu sou quase 100% vidro e 0% erro. Quase.',
+        'Só esquento quando a página demora a carregar.'
       ],
       pages: {
         inicio: ['Dica: o botão “iniciar” lá embaixo leva a qualquer parte do site.', 'O menu da esquerda funciona igualzinho a 2006: clicou, a página mudou.'],
-        trajetoria: ['Passa o mouse nos post-its. Eles gostam de atenção.', 'Uma parede de post-its: o jeito mais organizado de ser bagunçado.'],
+        trajetoria: ['Passa o mouse nos post-its. Eles gostam de atenção.', 'Uma década em post-its.'],
         curriculo: ['Este é o resumo. A história completa está na Trajetória, em post-its.'],
-        projetos: ['Alguns projetos estão em obras. Capacete é item obrigatório.', 'O TheTaskos é a minha casa. Eu moro lá, no canto da tela.'],
-        zamaz: ['O zamaz é o lado fotógrafo do Vini. Pode olhar com calma, eu coloquei fones.'],
-        contato: ['Manda um oi! Cada mensagem vale um taco imaginário.']
+        projetos: ['Alguns projetos estão em obras. Capacete é item de segurança.', 'Um deles foi feito sem IA. Adivinha qual.'],
+        zamaz: ['Fotos! Eu trouxe a câmera. O foco está ótimo.'],
+        contato: ['O LinkedIn é o caminho mais rápido. Eu fico aqui de plantão.']
       },
-      acc: { projetos: 'hat', zamaz: 'phones' }
+      acc: { projetos: 'hat', zamaz: 'camera' }
     },
     caramelo: {
-      name: 'Caramelo', svg: CARAMELO_SVG, other: 'taquito',
+      name: 'Caramelo', svg: CARAMELO_SVG, other: 'bequer',
       label: 'o Caramelo',
       greetFirst: 'Au! Eu sou o Caramelo, o vira-lata oficial desta página. Farejei um visitante! Quer ver o currículo, os projetos ou o contato do Vini?',
       greetBack: 'Au au! Você voltou! Já sentei, já levantei, já sentei de novo.',
@@ -101,7 +102,7 @@
         inicio: ['Seja bem-vindo! Posso sentar? Já sentei.', 'O botão “iniciar” leva a todo lugar. Menos ao quintal.'],
         trajetoria: ['Au! Post-its! Não posso comer, né?', 'Esse aqui cheira a 2024. Tem R$10M de estoque.'],
         curriculo: ['Cheirei o currículo todo. Tem Python, SQL e Vue. Cheiro bom.'],
-        projetos: ['Enterrei alguns projetos no quintal. Estes aqui eu desenterrei para você.', 'O TheTaskos tem um taco de mascote. Eu tenho inveja. E fome.'],
+        projetos: ['Enterrei alguns projetos no quintal. Estes aqui eu desenterrei para você.', 'Um destes foi feito sem IA. Eu cheirei: dá para sentir o esforço.'],
         zamaz: ['Fotos! Eu saio bem em todas. Principalmente de rabo balançando.'],
         contato: ['Manda mensagem! Eu mesmo entregaria, mas me distraio com pombo.']
       },
@@ -125,7 +126,7 @@
   }
 
   /* ---------- Estado e DOM ---------- */
-  var charKey = CHARS[store('vz-char')] ? store('vz-char') : 'taquito';
+  var charKey = CHARS[store('vz-char')] ? store('vz-char') : 'bequer';
   var root, bubble, titleEl, textEl, srEl, optsEl, charBtn, artEl;
   var typer = null, bubbleTimer = null, animTimer = null, finishNow = null;
   var asleep = false, lastActive = Date.now(), moved = false;

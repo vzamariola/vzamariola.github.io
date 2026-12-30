@@ -12,10 +12,10 @@ Publicado em https://vzamariola.github.io (GitHub Pages).
 | `index.html` | Todo o conteúdo (Início, Trajetória, Currículo, Projetos, zamaz, Contato) e a estrutura da "máquina" |
 | `css/desktop.css` | Área de trabalho, janela, barra de tarefas, menu iniciar |
 | `css/page.css` | O "site" dentro da janela, a parede de post-its e a folha de impressão |
-| `css/assistant.css` | Animações do Taquito e do Caramelo e o balão de fala |
+| `css/assistant.css` | Animações do Béquer e do Caramelo e o balão de fala |
 | `js/shell.js` | Rotas (`#curriculo`, `#projetos`…), janela, menus, relógio, contador |
 | `js/assistant.js` | Os assistentes: desenhos (SVG), falas e comportamento |
-| `assets/` | Taquito em SVG (favicon e 404) |
+| `assets/` | Béquer em SVG (favicon e 404) e as fotos |
 | `404.html` | Página de erro |
 
 ## Como editar

@@ -15,7 +15,6 @@
   --taskbar-h: 32px;
   --win-w: min(1000px, calc(100vw - 150px));
   --brand: #1f7a4a;
-  --taco: #f4c152;
 }
 
 * { box-sizing: border-box; }

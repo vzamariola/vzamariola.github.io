@@ -1,5 +1,5 @@
 /* ==========================================================
-   assistant.css — assistentes animados (Taquito e Caramelo):
+   assistant.css — assistentes animados (Béquer e Caramelo):
    balão amarelo de dica, animações de corpo e de rosto.
    ========================================================== */
 
@@ -16,17 +16,26 @@
 
 .ch { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 92%; stroke: #111; stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.18)); }
 
-/* ---- Taquito ---- */
-.meat { fill: #8a4b2a; } .lettuce { fill: #63c69a; } .tomato { fill: #e5484d; } .shell { fill: #f4c152; }
+/* ---- Béquer ---- */
+.glass { fill: #eaf7ff; }
+.glass-line { fill: none; }
+.liquid-fill { fill: #63c69a; stroke: none; }
+.liquid { animation: slosh 3.2s linear infinite; }
+@keyframes slosh { to { transform: translateX(32px); } }
+.shine { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; opacity: .95; }
+.bub { fill: #fff; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: rise 2.8s ease-in infinite; opacity: 0; }
+.b2 { animation-delay: .9s; } .b3 { animation-delay: 1.8s; }
+@keyframes rise { 0% { transform: translateY(0) scale(.5); opacity: 0; } 15% { opacity: .95; } 100% { transform: translateY(-24px) scale(1); opacity: 0; } }
+.assistant[data-face="talk"] .bub { animation-duration: 1.1s; }
+.assistant[data-state="sleep"] .bub, .assistant[data-state="sleep"] .liquid { animation: none; }
 .cheek { fill: #f08a7e; opacity: .7; stroke: none; }
 .eye { fill: #111; stroke: none; }
 .line { fill: none; stroke-width: 1.6; stroke-linecap: round; }
-.band { fill: none; stroke-width: 3.2; stroke-linecap: round; }
-.cup { fill: #1f7a4a; }
 .hat-dome { fill: #f7b928; }
+.cam-body { fill: #4a4f5c; } .cam-lens { fill: #9fd2ff; } .cam-glint { fill: #fff; stroke: none; }
 .m-open { fill: #8a2323; stroke-width: 1.4; }
-.phones, .hat { display: none; }
-.assistant[data-acc="phones"] .phones, .assistant[data-acc="hat"] .hat { display: inline; }
+.hat, .camera { display: none; }
+.assistant[data-acc="hat"] .hat, .assistant[data-acc="camera"] .camera { display: inline; }
 
 /* ---- Caramelo ---- */
 .fur { fill: #f0ac43; } .fur-dark { fill: #b8742a; } .fur-light { fill: #f9d890; stroke: none; }
