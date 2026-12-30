@@ -42,8 +42,8 @@
     $$('[href^="#"]', $('#navlist')).forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
     });
-    var title = SITE + ' — ' + label;
-    document.title = id === 'inicio' ? SITE + ' — Portfólio e Currículo' : title;
+    var title = SITE + ' · ' + label;
+    document.title = id === 'inicio' ? SITE + ' · Portfólio e Currículo' : title;
     $('#title-text').textContent = title;
     $('#task-text').textContent = title;
     $('#address').value = location.href.split('#')[0] + (id === 'inicio' ? '' : '#' + id);
