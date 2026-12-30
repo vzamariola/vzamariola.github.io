@@ -1,6 +1,6 @@
 # vzamariola.github.io
 
-Portfólio e currículo técnico do Vini Zamariola, num "computador de 2006".
+Portfólio e currículo técnico do Vini Zamariola, numa janela de navegador antigo, com visual inspirado no Project Euler e um flicker suave de monitor CRT.
 HTML, CSS e JavaScript puros: sem framework, sem build, sem dependências.
 
 Publicado em https://vzamariola.github.io (GitHub Pages).
@@ -10,10 +10,10 @@ Publicado em https://vzamariola.github.io (GitHub Pages).
 | Arquivo | O que é |
 | --- | --- |
 | `index.html` | Todo o conteúdo (Início, Trajetória, Currículo, Projetos, zamaz, Contato) e a estrutura da "máquina" |
-| `css/desktop.css` | Área de trabalho, janela, barra de tarefas, menu iniciar |
+| `css/browser.css` | Moldura do navegador antigo e o flicker de CRT |
 | `css/page.css` | O "site" dentro da janela, a parede de post-its e a folha de impressão |
 | `css/assistant.css` | Animações do Béquer e do Caramelo e o balão de fala |
-| `js/shell.js` | Rotas (`#curriculo`, `#projetos`…), janela, menus, relógio, contador |
+| `js/shell.js` | Rotas (`#curriculo`, `#projetos`…), barra de endereço e status |
 | `js/assistant.js` | Os assistentes: desenhos (SVG), falas e comportamento |
 | `assets/` | Béquer em SVG (favicon e 404) e as fotos |
 | `404.html` | Página de erro |

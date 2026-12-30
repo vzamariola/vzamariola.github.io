@@ -1,0 +1,90 @@
+/* ==========================================================
+   browser.css — a moldura de um navegador antigo (cinza clássico)
+   ocupando a tela, e o flicker de monitor CRT por cima de tudo.
+   ========================================================== */
+
+:root {
+  --font-ui: Tahoma, "Segoe UI", Verdana, sans-serif;
+  --chrome: #d4d0c8;
+  --hi: #fff;
+  --lo: #808080;
+  --dk: #404040;
+  --brown: #6b4e3d;
+  --orange: #f4a33a;
+  --status-h: 24px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 12px/1.4 var(--font-ui); color: #111; background: var(--chrome); overflow: hidden; }
+button { font: inherit; color: inherit; cursor: default; }
+svg { flex: none; }
+
+.skip { position: absolute; left: -999px; top: 0; z-index: 200; padding: 4px 8px; background: #fff; border: 1px solid #000; }
+.skip:focus { left: 8px; top: 8px; }
+:focus-visible { outline: 2px solid var(--brown); outline-offset: 1px; }
+
+/* ---------- Janela ---------- */
+.window { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--chrome); }
+
+.titlebar { display: flex; align-items: center; gap: 7px; flex: none; height: 26px; padding: 0 8px; color: #fff; font: bold 12px var(--font-ui); user-select: none;
+  background: linear-gradient(90deg, #0a246a, #3a6ea5 60%, #a6caf0); }
+.titlebar__text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* barra de ferramentas */
+.toolbar { display: flex; align-items: center; gap: 4px; flex: none; padding: 4px 6px; border-bottom: 1px solid var(--lo); box-shadow: 0 1px 0 var(--hi); }
+.tool { display: flex; align-items: center; gap: 5px; min-height: 28px; padding: 2px 8px; background: none; border: 1px solid transparent; }
+.tool:hover { border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
+.tool:active { border-color: var(--lo) var(--hi) var(--hi) var(--lo); padding: 3px 7px 1px 9px; }
+.toolbar__sep { align-self: stretch; margin: 2px 4px; border-left: 1px solid var(--lo); border-right: 1px solid var(--hi); }
+.toolbar__label { color: #333; }
+.address { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0 2px; padding: 2px 6px; background: #fff; border: 1px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); box-shadow: inset 1px 1px 0 var(--dk); }
+.address input { flex: 1; min-width: 0; padding: 2px 0; border: 0; outline: 0; background: none; font: 12px var(--font-ui); color: #111; }
+.throbber { display: grid; place-items: center; flex: none; width: 36px; height: 32px; margin-left: 2px; background: #fff; border: 1px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.throbber.is-loading svg { animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* área de conteúdo */
+.viewport { flex: 1; min-height: 0; margin: 3px 3px 0; overflow: auto; background: #fff; border: 1px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); box-shadow: inset 1px 1px 0 var(--dk); }
+.viewport::-webkit-scrollbar { width: 16px; }
+.viewport::-webkit-scrollbar-track { background: repeating-conic-gradient(#e8e6e0 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+.viewport::-webkit-scrollbar-thumb { background: var(--chrome); border: 1px solid; border-color: var(--hi) var(--dk) var(--dk) var(--hi); box-shadow: inset -1px -1px 0 var(--lo); }
+
+.statusbar { display: flex; align-items: center; gap: 8px; flex: none; height: var(--status-h); padding: 0 6px; color: #222; }
+.statusbar__text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.statusbar__btn { padding: 1px 9px; background: none; border: 1px solid transparent; }
+.statusbar__btn:hover { border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
+.statusbar__zone { display: flex; align-items: center; gap: 5px; padding-left: 8px; border-left: 1px solid var(--lo); }
+
+.noscript { position: fixed; top: 0; left: 0; right: 0; z-index: 150; margin: 0; padding: 6px; background: #ffffe1; border-bottom: 1px solid #000; }
+
+/* ---------- Flicker de CRT: muito suave, só sobre a tela ---------- */
+.crt { position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 62%, rgba(0,0,0,.07) 100%),
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.028) 3px); }
+.crt::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; animation: flicker 7s linear infinite; }
+@keyframes flicker {
+  0%   { opacity: 0; }
+  6%   { opacity: .03; }
+  8%   { opacity: .004; }
+  15%  { opacity: .018; }
+  31%  { opacity: 0; }
+  46%  { opacity: .026; }
+  48%  { opacity: .002; }
+  71%  { opacity: .014; }
+  84%  { opacity: .036; }
+  86%  { opacity: .006; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 700px) {
+  .titlebar { display: none; }
+  .toolbar__label, .tool span { display: none; }
+  .tool { padding: 2px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt::before, .throbber.is-loading svg { animation: none; }
+}

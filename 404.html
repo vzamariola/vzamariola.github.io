@@ -8,30 +8,21 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; font: 12px/1.5 Tahoma, Verdana, sans-serif;
-         background: linear-gradient(#1f62d4, #4a8de6 45%, #cfe6fc); }
-  .win { width: min(460px, 100%); background: #ece9d8; border: 3px solid #0831d9; border-top: 0; border-radius: 9px 9px 2px 2px; box-shadow: 4px 6px 18px rgba(0,0,0,.45); }
-  .bar { margin: 0 -3px; padding: 6px 10px; color: #fff; font: bold 13px "Trebuchet MS", Tahoma, sans-serif; text-shadow: 1px 1px #0f1089;
-         background: linear-gradient(#0997ff, #0053ee 8%, #0050ee 40%, #0066ff 88%, #003dd7); border: 1px solid #0831d9; border-radius: 8px 8px 0 0; }
-  .body { display: flex; gap: 14px; align-items: center; padding: 18px; }
-  .body img { width: 84px; flex: none; }
-  h1 { margin: 0 0 6px; font-size: 15px; }
-  p { margin: 0 0 10px; }
-  a.btn { display: inline-block; padding: 4px 14px; color: #000; text-decoration: none; font-weight: bold; background: linear-gradient(#fff, #e3dfcf); border: 1px solid #003c74; border-radius: 3px; }
-  a.btn:hover { border-color: #e68b2c; box-shadow: inset 0 0 0 2px #f9c46a; }
+  body { margin: 0; min-height: 100vh; font: 15px/1.55 "DM Sans", "Segoe UI", Verdana, Arial, sans-serif; color: #111; background: #fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+  .logo { color: #6b4e3d; text-decoration: none; font: bold 28px/1 Arial, sans-serif; letter-spacing: -1.5px; }
+  h1 { margin: 28px 0 8px; font-size: 24px; color: #6b4e3d; }
+  a { color: #6b4e3d; }
+  img { float: right; width: 84px; margin: 0 0 0 16px; }
 </style>
 </head>
 <body>
-<div class="win" role="main">
-  <div class="bar">Erro 404: página não encontrada</div>
-  <div class="body">
-    <img src="/assets/bequer.svg" alt="Béquer, o mascote">
-    <div>
-      <h1>Eita! Essa página não existe.</h1>
-      <p>O Béquer procurou em todo lugar e não achou nada. Talvez o endereço esteja errado, ou a página foi embora.</p>
-      <a class="btn" href="/">Voltar para o início</a>
-    </div>
-  </div>
+<div class="wrap">
+  <a class="logo" href="/">Vini Zamariola</a>
+  <img src="/assets/bequer.svg" alt="">
+  <h1>Erro 404: página não encontrada</h1>
+  <p>O endereço está errado ou a página foi removida.</p>
+  <p><a href="/">Voltar para o início</a></p>
 </div>
 </body>
 </html>

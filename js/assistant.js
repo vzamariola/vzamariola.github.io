@@ -58,16 +58,14 @@
       menu: 'Para onde vamos?',
       summon: 'Pois não.',
       swap: 'Béquer à disposição.',
-      bye: 'Certo. Para me chamar de volta, use o menu iniciar.',
-      trash: ['A lixeira está vazia.'],
-      close: ['A janela não fecha. Para sair, use Desligar no menu iniciar.', 'Esta janela fica aberta.'],
+      bye: 'Certo. Para me chamar de volta, use o botão Assistente na barra de status.',
       wake: ['Voltei.', 'Pronto.'],
       jokes: [
         'Hipótese: café melhora o código. Ainda estou coletando dados.',
         'Sou feito de vidro. Prefira não me derrubar.'
       ],
       pages: {
-        inicio: ['O menu iniciar lista todas as seções.'],
+        inicio: ['As seções estão nas abas, no topo da página.'],
         trajetoria: ['Passe o mouse sobre um post-it para ampliá-lo.'],
         curriculo: ['Este é o resumo. A trajetória mostra o mesmo percurso em linha do tempo.'],
         projetos: ['Queen of Side Quests é o projeto feito sem IA.'],
@@ -84,16 +82,14 @@
       menu: 'O que você procura?',
       summon: 'Aqui.',
       swap: 'Caramelo à disposição.',
-      bye: 'Certo. Para me chamar de volta, use o menu iniciar.',
-      trash: ['A lixeira está vazia.'],
-      close: ['A janela não fecha. Para sair, use Desligar no menu iniciar.', 'Esta janela fica aberta.'],
+      bye: 'Certo. Para me chamar de volta, use o botão Assistente na barra de status.',
       wake: ['Voltei.', 'Pronto.'],
       jokes: [
         'Sou vira-lata caramelo: compatível com qualquer sistema, desde que tenha petisco.',
         'Cheirei o código: tem cheiro de café e de Python.'
       ],
       pages: {
-        inicio: ['O menu iniciar lista todas as seções.'],
+        inicio: ['As seções estão nas abas, no topo da página.'],
         trajetoria: ['Passe o mouse sobre um post-it para ampliá-lo.'],
         curriculo: ['Python, SQL e machine learning são o centro do currículo.'],
         projetos: ['Um destes projetos o Vini constrói sem IA: Queen of Side Quests.'],
@@ -307,7 +303,7 @@
   /* ---------- Arrastar ---------- */
   function clamp() {
     if (!root.style.left) { return; }
-    var tb = $('#taskbar').offsetHeight;
+    var tb = $('#status-bar').offsetHeight;
     root.style.left = Math.max(0, Math.min(window.innerWidth - root.offsetWidth, parseFloat(root.style.left))) + 'px';
     root.style.top = Math.max(0, Math.min(window.innerHeight - tb - root.offsetHeight, parseFloat(root.style.top))) + 'px';
   }
@@ -352,13 +348,6 @@
     if (tips && !seen[charKey + id]) { seen[charKey + id] = true; say(pick(tips, 'page-' + id), { ttl: 9000 }); }
     else if (!optsEl.children.length) { hideBubble(); }
   });
-  document.addEventListener('vz:close-attempt', function () {
-    if (root.hidden) { return; }
-    play('tilt', 1000);
-    say(pick(C().close, 'close'), { ttl: 6000, face: 'worry' });
-    setTimeout(function () { setFace('smile'); }, 4000);
-  });
-  document.addEventListener('vz:trash', function () { if (!root.hidden) { say(pick(C().trash, 'trash'), { ttl: 6000 }); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root && !bubble.hidden) { hideBubble(); } });
 
   ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
