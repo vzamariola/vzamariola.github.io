@@ -3,7 +3,7 @@
    relógio, contador, inicialização. Sem dependências.
    O assistente (assistant.js) conversa com este arquivo via
    window.VZ e eventos no document: vz:route, vz:close-attempt,
-   vz:trash, vz:about.
+   vz:trash.
    ========================================================== */
 (function () {
   'use strict';
@@ -13,7 +13,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrow = function () { return window.matchMedia('(max-width: 900px)').matches; };
 
-  var ROUTES = ['inicio', 'curriculo', 'projetos', 'zamaz', 'contato'];
+  var ROUTES = ['inicio', 'trajetoria', 'curriculo', 'projetos', 'zamaz', 'contato'];
   var SITE = 'Vini Zamariola';
 
   var win = $('#win');
@@ -128,7 +128,6 @@
 
   /* ---------- Ações (data-action) ---------- */
   var actions = {
-    print: function () { go('curriculo'); setTimeout(function () { window.print(); }, 250); },
     maximize: toggleMax,
     minimize: toggleMin,
     'toggle-window': toggleMin,
@@ -136,12 +135,10 @@
       win.classList.remove('is-shake'); void win.offsetWidth; win.classList.add('is-shake');
       document.dispatchEvent(new CustomEvent('vz:close-attempt'));
     },
-    reload: function () { show(current, { force: false }); },
     back: function () { history.back(); },
     forward: function () { history.forward(); },
     home: function () { go('inicio'); },
     trash: function () { document.dispatchEvent(new CustomEvent('vz:trash')); },
-    about: function () { document.dispatchEvent(new CustomEvent('vz:about')); },
     summon: function () { if (window.VZ.assistant) { window.VZ.assistant.summon(); } },
     'toggle-assistant': function () { if (window.VZ.assistant) { window.VZ.assistant.toggle(); } },
     shutdown: function () {

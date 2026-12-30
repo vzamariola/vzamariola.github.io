@@ -9,9 +9,9 @@ Publicado em https://vzamariola.github.io (GitHub Pages).
 
 | Arquivo | O que é |
 | --- | --- |
-| `index.html` | Todo o conteúdo (Início, Currículo, Projetos, zamaz, Contato) e a estrutura da "máquina" |
+| `index.html` | Todo o conteúdo (Início, Trajetória, Currículo, Projetos, zamaz, Contato) e a estrutura da "máquina" |
 | `css/desktop.css` | Área de trabalho, janela, barra de tarefas, menu iniciar |
-| `css/page.css` | O "site" dentro da janela e a folha de impressão do currículo |
+| `css/page.css` | O "site" dentro da janela, a parede de post-its e a folha de impressão |
 | `css/assistant.css` | Animações do Taquito e do Caramelo e o balão de fala |
 | `js/shell.js` | Rotas (`#curriculo`, `#projetos`…), janela, menus, relógio, contador |
 | `js/assistant.js` | Os assistentes: desenhos (SVG), falas e comportamento |
@@ -22,7 +22,6 @@ Publicado em https://vzamariola.github.io (GitHub Pages).
 
 - **Texto, projetos, currículo:** direto no `index.html`. Cada página é uma `<section>`.
 - **Falas dos assistentes:** objeto `CHARS` no topo de `js/assistant.js`.
-- **Marcações amarelas** (`class="todo"`) são pendências a preencher. Procure por `todo` antes de publicar.
 
 ## Rodar localmente
 
@@ -32,8 +31,3 @@ python -m http.server 8000
 ```
 
 Ou simplesmente abra o `index.html` no navegador.
-
-## Imprimir o currículo
-
-Na página, **Arquivo → Imprimir currículo** (ou o botão "Imprimir / salvar PDF").
-A folha de impressão (`@media print` em `css/page.css`) mostra só o currículo, em A4.

@@ -56,7 +56,6 @@
       summon: 'Chamou? Taco simples ou com recheio extra?',
       swap: 'Troca feita! Agora é o Taquito: um taco com opinião.',
       bye: 'Tudo bem! Se precisar, é só me chamar no iniciar.',
-      about: 'Esta página é HTML, CSS e JavaScript puros, sem framework e sem build. Eu vim do TheTaskos. O código está em github.com/vzamariola.',
       trash: ['A lixeira está vazia. Aqui só se joga fora tarefa concluída.', 'Vazia! Eu não jogo nada fora. Só guardo no prato.'],
       close: ['Fechar a internet? Eu bem que gostaria. Hoje não.', 'Se fechar, eu fico sozinho aqui. Não faz isso.', 'Essa janela é teimosa. Tenta o X do navegador de verdade.'],
       wake: ['Hm? Eu estava só descansando os olhos.', 'Voltou! Eu estava sonhando com guacamole.', 'Opa! Cochilei. Cada tarefa concluída vale uma soneca.'],
@@ -71,7 +70,8 @@
       ],
       pages: {
         inicio: ['Dica: o botão “iniciar” lá embaixo leva a qualquer parte do site.', 'O menu da esquerda funciona igualzinho a 2006: clicou, a página mudou.'],
-        curriculo: ['Quer levar o currículo? Clica em “Imprimir / salvar PDF”. Eu fico torcendo.', 'Tudo aqui é HTML puro. Sem “carregando…”. Quase sem.'],
+        trajetoria: ['Passa o mouse nos post-its. Eles gostam de atenção.', 'Uma parede de post-its: o jeito mais organizado de ser bagunçado.'],
+        curriculo: ['Este é o resumo. A história completa está na Trajetória, em post-its.'],
         projetos: ['Alguns projetos estão em obras. Capacete é item obrigatório.', 'O TheTaskos é a minha casa. Eu moro lá, no canto da tela.'],
         zamaz: ['O zamaz é o lado fotógrafo do Vini. Pode olhar com calma, eu coloquei fones.'],
         contato: ['Manda um oi! Cada mensagem vale um taco imaginário.']
@@ -87,7 +87,6 @@
       summon: 'Au! Alguém me chamou? Eu estava só cheirando um poste.',
       swap: 'Au! Agora sou eu, o Caramelo. Prometo não enterrar o currículo.',
       bye: 'Tá bom, tá bom. Vou dar uma volta. Me chama no iniciar!',
-      about: 'Esta página é HTML, CSS e JavaScript puros. Eu sou um vira-lata caramelo original, mas o código do Vini é de raça. Fica em github.com/vzamariola.',
       trash: ['Au! Tinha um osso aqui. Agora não tem mais.', 'Lixeira vazia. Eu já mexi em tudo.'],
       close: ['Au! Não fecha! Quem vai brincar comigo?', 'Essa janela não fecha. Eu tentei morder, não deu.', 'Fechar? Só se for para sair para passear.'],
       wake: ['Au? Cochilei com a língua de fora.', 'Voltou! Eu estava sonhando com um pombo.', 'Acordei! Quem falou “passear”?'],
@@ -100,7 +99,8 @@
       ],
       pages: {
         inicio: ['Seja bem-vindo! Posso sentar? Já sentei.', 'O botão “iniciar” leva a todo lugar. Menos ao quintal.'],
-        curriculo: ['Cheirei o currículo todo. Tem Python, SQL e Vue. Cheiro bom.', 'Quer o PDF? Clica em “Imprimir / salvar PDF”. Eu seguro a folha.'],
+        trajetoria: ['Au! Post-its! Não posso comer, né?', 'Esse aqui cheira a 2024. Tem R$10M de estoque.'],
+        curriculo: ['Cheirei o currículo todo. Tem Python, SQL e Vue. Cheiro bom.'],
         projetos: ['Enterrei alguns projetos no quintal. Estes aqui eu desenterrei para você.', 'O TheTaskos tem um taco de mascote. Eu tenho inveja. E fome.'],
         zamaz: ['Fotos! Eu saio bem em todas. Principalmente de rabo balançando.'],
         contato: ['Manda mensagem! Eu mesmo entregaria, mas me distraio com pombo.']
@@ -242,7 +242,8 @@
   /* ---------- Opções ---------- */
   function navOptions(extra) {
     var list = [
-      { label: 'Ver o currículo técnico', run: function () { hideBubble(); VZ.go('curriculo'); } },
+      { label: 'Ver a trajetória (post-its)', run: function () { hideBubble(); VZ.go('trajetoria'); } },
+      { label: 'Ver o currículo', run: function () { hideBubble(); VZ.go('curriculo'); } },
       { label: 'Ver os projetos', run: function () { hideBubble(); VZ.go('projetos'); } },
       { label: 'Conhecer o zamaz (fotografia)', run: function () { hideBubble(); VZ.go('zamaz'); } },
       { label: 'Falar com o Vini', run: function () { hideBubble(); VZ.go('contato'); } }
@@ -363,7 +364,6 @@
     setTimeout(function () { setFace('smile'); }, 4000);
   });
   document.addEventListener('vz:trash', function () { if (!root.hidden) { say(pick(C().trash, 'trash'), { ttl: 6000 }); } });
-  document.addEventListener('vz:about', function () { if (!root.hidden) { say(C().about, { ttl: 14000 }); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root && !bubble.hidden) { hideBubble(); } });
 
   ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
